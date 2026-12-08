@@ -1,0 +1,48 @@
+{
+  "without_external": [
+    {
+      "seed": 1,
+      "clean_auc": 0.7150146627565983,
+      "shifted_auc": 0.6831964809384166,
+      "shifted_bal": 0.6260141739980449,
+      "healthy_flagged": 0.5022727272727272
+    },
+    {
+      "seed": 2,
+      "clean_auc": 0.7141055718475073,
+      "shifted_auc": 0.6795450472466602,
+      "shifted_bal": 0.6130742913000977,
+      "healthy_flagged": 0.5303030303030303
+    },
+    {
+      "seed": 3,
+      "clean_auc": 0.7441642228739003,
+      "shifted_auc": 0.6883822091886607,
+      "shifted_bal": 0.6334921798631477,
+      "healthy_flagged": 0.4840909090909091
+    }
+  ],
+  "with_external": [
+    {
+      "seed": 1,
+      "clean_auc": 0.6908357771260997,
+      "shifted_auc": 0.648233137829912,
+      "shifted_bal": 0.5881353861192571,
+      "healthy_flagged": 0.6446969696969698
+    },
+    {
+      "seed": 2,
+      "clean_auc": 0.6846774193548387,
+      "shifted_auc": 0.6519000488758554,
+      "shifted_bal": 0.5901515151515151,
+      "healthy_flagged": 0.6363636363636364
+    },
+    {
+      "seed": 3,
+      "clean_auc": 0.702375366568915,
+      "shifted_auc": 0.647692652329749,
+      "shifted_bal": 0.5853739002932551,
+      "healthy_flagged": 0.634090909090909
+    }
+  ]
+}

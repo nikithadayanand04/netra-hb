@@ -75,3 +75,32 @@ The improvement appeared in all three splits (`outputs/results/eye_ghana_repeats
 **Eye model training data now:** 735 real rows (220 CP-AnemiC + 515 Ghana originals; 500 distinct photos: 220 CP-AnemiC + 280 new Ghana), 3,729 dataset copies, 2,265 synthetic patients and camera-simulated copies, for 18,474 training rows in all. The eye bundle is now about 39 MB.
 
 **Caveats.** The Ghana labels are folder labels rather than measured Hb. The Ghana set comes from the same research group as the palm and nail sets.
+
+# Tried: Yakimov fingernail dataset (not used in the saved model)
+
+**Source:** Yakimov B. et al., *Dataset of human skin and fingernails images for non-invasive haemoglobin level assessment*, Scientific Data 11:1070 (2024), figshare DOI [10.6084/m9.figshare.c.6760179](https://doi.org/10.6084/m9.figshare.c.6760179), licence CC0. 250 adults aged 18–95, Russia, with venous Hb.
+
+**Script:** `python -m scripts.add_yakimov_nail "<unzipped folder>"`. It writes one row per patient from the three marked nail plates. Labels use Hb < 12 g/dL, because the dataset holds no sex or age: 69 anaemic, 181 not.
+
+**Result (nail; Ghana nail photos scored, mean of 3 random fold splits):**
+| | Clean AUC | Camera-shifted AUC | Healthy flagged anaemic |
+|---|---|---|---|
+| Without Yakimov | 0.724 | 0.684 | 51% |
+| With Yakimov | 0.693 | 0.649 | 64% |
+
+Adding it made the nail model worse in all three splits (`outputs/results/nail_external_repeats.json`). The likely cause is the population: older adults instead of children under 6, and a different lighting setup. The features are kept in `outputs/external/excluded/` and are not read by training.
+
+# External test: ImageHB public sample (not used for training)
+
+**Source:** ImageHB, https://bdtd.github.io/ImageHB, public "DATASET SAMPLE" folder on Google Drive. 26 Indian children with a full blood count, photographed by phone: left and right eye, nail and palm. The authors state no licence, so the sample is used only to evaluate.
+
+**Script:** `python -m scripts.imagehb_external_test "<sample folder>" --overlays <dir>`. Labels use WHO cut-offs by age and sex: 13 of the 26 children are anaemic. The tissue is chosen with the app's own tap-and-grow selection, with the tap automated.
+
+**Result** (`outputs/results/imagehb_external.json`):
+| Site | Photos | AUC | Selection quality |
+|---|---|---|---|
+| Palm | 52 | 0.45 | Good: almost every selection covers the palm |
+| Eye | 52 | 0.55 | Unreliable: the automatic tap often caught only a sliver of the eyelid |
+| Nail | 50 | 0.58 | Unreliable: several taps landed on skin or background |
+
+The palm models trained on Ghana photos did not carry over to these Indian children's phone photos; the AUC is at chance level. With only 26 children the uncertainty is large (roughly ±0.2), but this is the clearest sign so far that the models need training data from the target population. The full ImageHB set (4,430 Indian children, by request through the website) is the way to get it. The eye and nail figures need taps chosen by hand before they mean anything.
