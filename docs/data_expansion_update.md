@@ -1,0 +1,47 @@
+# Larger synthetic dataset and six-model ensemble (December 2026)
+
+Follow-up to [camera_robust_update.md](camera_robust_update.md).
+
+## What changed
+| Part | File |
+|---|---|
+| Synthetic patients per site raised from 1,000 to **3,000** (real + synthetic, before camera-shifted copies) | `scripts/train_robust.py` (`TARGET_PATIENTS`) |
+| Second synthetic generator: a Gaussian mixture fitted to each class (`--generator gmm` or `mix`) | `src/netra/synthetic.py` (`make_patients_gmm`, `make_mixed`) |
+| Two new ensemble members: **SVM** (RBF kernel) and **KNN** (k = 25, distance-weighted), so six in all | `src/netra/robust.py` |
+| New training files: 3,000 rows per site (`synthetic` = 1 marks synthetic rows) | `outputs/datasets/train_<site>.csv` |
+| New model bundles. The previous ones are kept for comparison | `outputs/models/screen_*.joblib`, `outputs/models/previous/` |
+
+Training data now:
+
+| Site | Real photos | Synthetic patients | Dataset | Training rows incl. 16 camera-shifted copies per real photo |
+|---|---|---|---|---|
+| Eye | 220 | 2,780 | 3,000 | 6,520 |
+| Palm | 522 | 2,478 | 3,000 | 11,352 |
+| Nail | 530 | 2,470 | 3,000 | 11,480 |
+
+Retrain with `python -m scripts.train_robust`. Options include `--target N`, `--generator smote|gmm|mix` and `--no-save`.
+
+## Results (5-fold grouped CV, scored only on real held-out photos)
+Synthetic rows are made from the training fold only and are never scored.
+
+| Site | Version | Clean AUC | Camera-shifted AUC | Camera-shifted balanced accuracy | Healthy flagged anaemic (camera-shifted) |
+|---|---|---|---|---|---|
+| Eye | before (1,000, 4 models) | 0.705 | 0.714 | 0.661 | 50% |
+| Eye | **now** (3,000, 6 models) | 0.716 | 0.724 | 0.670 | 44% |
+| Palm | before | 0.818 | 0.737 | 0.664 | 41% |
+| Palm | **now** | 0.809 | 0.742 | 0.665 | 41% |
+| Nail | before | 0.712 | 0.683 | 0.620 | 51% |
+| Nail | **now** | 0.718 | 0.695 | 0.630 | 49% |
+
+Full numbers: `outputs/results/robust_models.json`. The mixed-generator run is in `outputs/results/experiment_mix_3000.json`.
+
+## What the experiments showed
+- **More synthetic data on its own did not help.** With the old four-model ensemble, 1,000, 3,000 and 5,000 patients per site, using SMOTE-style, Gaussian-mixture or mixed generators, all scored within about ±0.01 AUC of one another. Synthetic patients are made from the same real photos, so they carry no new information about anaemia.
+- **The gain comes from the SVM and KNN members.** Of six ensembles tried, adding these two gave the best camera-shifted result at all three sites. The gain is small (+0.005 to +0.012 AUC) and comparable to fold-to-fold noise. Because the best of six options was chosen, these figures are slightly optimistic.
+- **Only new real photos can raise accuracy meaningfully.** The public datasets listed in `scripts/ingest_external.py` (Eyes-defy-anemia, Ghana conjunctiva, the Faridabad set and others) are the way to do that: download them to `data/external/<key>/`, then run `python -m scripts.ingest_external` and `python -m scripts.train_robust`.
+
+## How to describe the data
+**1,272 real photos** (220 eye, 522 palm, 530 nail), augmented to 3,000 patients per site with synthetic patients and with camera-simulated copies. Synthetic rows are augmentation, not extra real data.
+
+## Note
+The new bundles are larger (about 15–30 MB each, previously 5–12 MB) because SVM and KNN store training rows.

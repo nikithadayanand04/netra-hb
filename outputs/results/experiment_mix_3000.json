@@ -1,0 +1,189 @@
+{
+  "meta": "Retrain the three Screen models (eye, palm, nail) so phone-camera photos of healthy people stop coming out Refer.\n\n    python -m scripts.train_robust            # full run (~5-10 min), writes outputs/models/screen_*.joblib\n    python -m scripts.train_robust --quick    # smaller synthetic set, for a fast check\n\nData, per site:\n  real rows    CP-AnemiC eyelids (220, Hb labels), Ghana palms (522) and nails (530), plus every external dataset\n               that scripts.ingest_external has turned into outputs/external/features_<dataset>_<site>.csv\n  synthetic    for every real row: K_TRAIN camera-shifted copies (netra.camera_aug: exposure, white balance, tone,\n               saturation, noise) and SMOTE-style same-class interpolations; image-level copies from\n               outputs/external/aug_*.csv when ingest had the raw images\n\nHonest evaluation: 5-fold grouped cross-validation. Synthetic rows are generated from the training fold only and are\nnever scored; every score is on real held-out rows, both as they are (\"clean\") and as a different phone would see\nthem (\"camera-shifted\", independent random cameras). The old model's recipe is scored the same way for comparison.\n",
+  "eye": {
+    "chosen": "robust_normalised",
+    "n_real": 220,
+    "n_synthetic_patients": 2780,
+    "n_training_rows_final": 6520,
+    "generator": "mix",
+    "n_synthetic_final": 6300,
+    "sources": {
+      "cp_anemic": 220
+    },
+    "old_model": {
+      "threshold": 0.41630615679283395,
+      "clean": {
+        "roc_auc": 0.7236474472948945,
+        "sensitivity": 0.8064516129032258,
+        "specificity": 0.5984251968503937,
+        "balanced_accuracy": 0.7024384048768098,
+        "healthy_flagged_anaemic": 0.40157480314960625
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6228304123274913,
+        "sensitivity": 0.7777777777777778,
+        "specificity": 0.39238845144356954,
+        "balanced_accuracy": 0.5850831146106736,
+        "healthy_flagged_anaemic": 0.6076115485564304
+      }
+    },
+    "robust": {
+      "threshold": 0.3648404708786837,
+      "clean": {
+        "roc_auc": 0.7542121750910168,
+        "sensitivity": 0.7096774193548387,
+        "specificity": 0.6535433070866141,
+        "balanced_accuracy": 0.6816103632207264,
+        "healthy_flagged_anaemic": 0.3464566929133859
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6789880431612715,
+        "sensitivity": 0.7580645161290323,
+        "specificity": 0.4671916010498688,
+        "balanced_accuracy": 0.6126280585894506,
+        "healthy_flagged_anaemic": 0.5328083989501312
+      }
+    },
+    "robust_normalised": {
+      "threshold": 0.3722336360700797,
+      "clean": {
+        "roc_auc": 0.7054440775548219,
+        "sensitivity": 0.7204301075268817,
+        "specificity": 0.5984251968503937,
+        "balanced_accuracy": 0.6594276521886377,
+        "healthy_flagged_anaemic": 0.40157480314960625
+      },
+      "camera_shifted": {
+        "roc_auc": 0.7202701812811033,
+        "sensitivity": 0.7616487455197133,
+        "specificity": 0.5708661417322834,
+        "balanced_accuracy": 0.6662574436259984,
+        "healthy_flagged_anaemic": 0.42913385826771655
+      }
+    }
+  },
+  "palm": {
+    "chosen": "robust_normalised",
+    "n_real": 522,
+    "n_synthetic_patients": 2478,
+    "n_training_rows_final": 11352,
+    "generator": "mix",
+    "n_synthetic_final": 10830,
+    "sources": {
+      "ghana_palm": 522
+    },
+    "old_model": {
+      "threshold": 0.46493528509283033,
+      "clean": {
+        "roc_auc": 0.7906976744186046,
+        "sensitivity": 0.8006644518272426,
+        "specificity": 0.5656108597285068,
+        "balanced_accuracy": 0.6831376557778747,
+        "healthy_flagged_anaemic": 0.4343891402714932
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6439232222405957,
+        "sensitivity": 0.8028792912513842,
+        "specificity": 0.358974358974359,
+        "balanced_accuracy": 0.5809268251128716,
+        "healthy_flagged_anaemic": 0.641025641025641
+      }
+    },
+    "robust": {
+      "threshold": 0.5092641131188514,
+      "clean": {
+        "roc_auc": 0.8159829226860691,
+        "sensitivity": 0.7840531561461794,
+        "specificity": 0.6832579185520362,
+        "balanced_accuracy": 0.7336555373491078,
+        "healthy_flagged_anaemic": 0.3167420814479638
+      },
+      "camera_shifted": {
+        "roc_auc": 0.7125844971262207,
+        "sensitivity": 0.7458471760797342,
+        "specificity": 0.5520361990950227,
+        "balanced_accuracy": 0.6489416875873784,
+        "healthy_flagged_anaemic": 0.44796380090497734
+      }
+    },
+    "robust_normalised": {
+      "threshold": 0.506097766782694,
+      "clean": {
+        "roc_auc": 0.8046481562213437,
+        "sensitivity": 0.8106312292358804,
+        "specificity": 0.6561085972850679,
+        "balanced_accuracy": 0.7333699132604741,
+        "healthy_flagged_anaemic": 0.3438914027149321
+      },
+      "camera_shifted": {
+        "roc_auc": 0.7395872481371798,
+        "sensitivity": 0.7491694352159468,
+        "specificity": 0.5806938159879337,
+        "balanced_accuracy": 0.6649316256019402,
+        "healthy_flagged_anaemic": 0.4193061840120663
+      }
+    }
+  },
+  "nail": {
+    "chosen": "robust_normalised",
+    "n_real": 530,
+    "n_synthetic_patients": 2470,
+    "n_training_rows_final": 11480,
+    "generator": "mix",
+    "n_synthetic_final": 10950,
+    "sources": {
+      "ghana_nail": 530
+    },
+    "old_model": {
+      "threshold": 0.47740170311318747,
+      "clean": {
+        "roc_auc": 0.7447214076246333,
+        "sensitivity": 0.8,
+        "specificity": 0.4818181818181818,
+        "balanced_accuracy": 0.6409090909090909,
+        "healthy_flagged_anaemic": 0.5181818181818182
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6183500325839035,
+        "sensitivity": 0.8048387096774193,
+        "specificity": 0.3378787878787879,
+        "balanced_accuracy": 0.5713587487781036,
+        "healthy_flagged_anaemic": 0.6621212121212121
+      }
+    },
+    "robust": {
+      "threshold": 0.5149178003981217,
+      "clean": {
+        "roc_auc": 0.7468035190615836,
+        "sensitivity": 0.7612903225806451,
+        "specificity": 0.5954545454545455,
+        "balanced_accuracy": 0.6783724340175953,
+        "healthy_flagged_anaemic": 0.40454545454545454
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6761840175953079,
+        "sensitivity": 0.7682795698924731,
+        "specificity": 0.47424242424242424,
+        "balanced_accuracy": 0.6212609970674488,
+        "healthy_flagged_anaemic": 0.5257575757575758
+      }
+    },
+    "robust_normalised": {
+      "threshold": 0.5081557284304076,
+      "clean": {
+        "roc_auc": 0.7158651026392961,
+        "sensitivity": 0.7290322580645161,
+        "specificity": 0.5727272727272728,
+        "balanced_accuracy": 0.6508797653958944,
+        "healthy_flagged_anaemic": 0.42727272727272725
+      },
+      "camera_shifted": {
+        "roc_auc": 0.6963172043010752,
+        "sensitivity": 0.7666666666666667,
+        "specificity": 0.4962121212121212,
+        "balanced_accuracy": 0.631439393939394,
+        "healthy_flagged_anaemic": 0.5037878787878788
+      }
+    }
+  }
+}

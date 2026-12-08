@@ -36,7 +36,7 @@ import config
 from netra.camera_aug import augment_row_features, interpolate_same_class, proxy_cloud, normalise_exposure
 from netra.features import colour_features
 from netra.robust import RobustScreen
-from netra.synthetic import make_patients
+from netra.synthetic import GENERATORS
 
 COLS = list(config.CANDIDATE_FEATURES)
 MODELS = config.OUT_DIR / "models"
@@ -45,8 +45,9 @@ RESULTS = config.OUT_DIR / "results"
 SITE_CSV = {"eye": config.FEATURES_CSV,
             "palm": config.OUT_DIR / "features_ghana_palm.csv",
             "nail": config.OUT_DIR / "features_ghana_nail.csv"}
-TARGET_PATIENTS = 1000   # real + synthetic patients per site (before camera-shifted copies)
+TARGET_PATIENTS = 3000   # real + synthetic patients per site (before camera-shifted copies); 1000 before Dec 2026
 MIN_SENS = 0.75     # the threshold keeps at least this sensitivity on out-of-fold rows ...
+GENERATOR = "smote"  # synthetic patient generator: smote, gmm or mix (set by --generator)
 HB_BINS = 10        # ... and within that, the best balance of sensitivity and specificity (Youden's J)
 
 
@@ -150,7 +151,7 @@ def build_train(idx, df, pre, target_total, img_aug, rng, normalise=None, return
     synth = None
     if n_syn:
         hb = df["hb"].to_numpy(float)[idx] if df["hb"].notna().any() else None
-        synth = make_patients(X_real, y_real, COLS, n_syn, rng, hb=hb, normalise=normalise)
+        synth = GENERATORS[GENERATOR](X_real, y_real, COLS, n_syn, rng, hb=hb, normalise=normalise)
         parts_x.append(synth[COLS].to_numpy(float))
         parts_y.append(synth["label"].to_numpy(int))
     if img_aug is not None:
@@ -242,7 +243,7 @@ def run_site(site: str, args) -> dict:
     bundle |= {"site": site, "input_columns": COLS, "n": len(df), "n_anaemic": int(y.sum()),
                **healthy_reference(df, pre["clean"]), "nn": nn_reference(ref_X)}
     summary = {"chosen": choice, "n_real": len(df), "n_synthetic_patients": bundle["n_synthetic_patients"],
-               "n_training_rows_final": int(len(yy)), "n_synthetic_final": bundle["n_synthetic"],
+               "n_training_rows_final": int(len(yy)), "generator": GENERATOR, "n_synthetic_final": bundle["n_synthetic"],
                "sources": df["source"].value_counts().to_dict(),
                **{k: {kk: vv for kk, vv in val.items() if kk in ("threshold", "clean", "camera_shifted")}
                   for k, val in variants.items()}}
@@ -299,15 +300,21 @@ def main() -> None:
     ap.add_argument("--sites", nargs="+", default=["eye", "palm", "nail"])
     ap.add_argument("--no-save", action="store_true")
     ap.add_argument("--target", type=int, default=TARGET_PATIENTS,
-                    help="real + synthetic patients per site (default 1000)")
+                    help="real + synthetic patients per site (default 3000)")
     ap.add_argument("--strength", type=float, default=1.0, help="how different the simulated phones are (0-1.5)")
+    ap.add_argument("--generator", choices=list(GENERATORS), default="smote",
+                    help="synthetic patients: smote (between two real patients), gmm (Gaussian mixture per class), "
+                         "mix (half each)")
+    ap.add_argument("--report", default="robust_models.json", help="results file name in outputs/results")
     args = ap.parse_args()
+    global GENERATOR
+    GENERATOR = args.generator
     ap_target = args.target
     args.k_train, args.m_test = (4, 3) if args.quick else (16, 6)
     args.target = ap_target
     MODELS.mkdir(parents=True, exist_ok=True)
     RESULTS.mkdir(parents=True, exist_ok=True)
-    out_path = RESULTS / "robust_models.json"
+    out_path = RESULTS / args.report
     report = json.loads(out_path.read_text()) if out_path.exists() else {}
     report["meta"] = __doc__
     for site in args.sites:

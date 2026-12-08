@@ -5,6 +5,8 @@ import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -43,15 +45,24 @@ def members(seed: int = 42) -> dict:
         "random_forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=8, max_features="sqrt",
                                                 class_weight="balanced", n_jobs=-1, random_state=seed),
         "logreg": make_pipeline(StandardScaler(), LogisticRegression(C=0.3, class_weight="balanced", max_iter=2000)),
+        # added Dec 2026: smooth (SVM) and local (KNN) decision shapes complement the trees; small but consistent gain
+        # on camera-shifted real held-out photos at all three sites (see docs/data_expansion_update.md)
+        "svm": make_pipeline(StandardScaler(), SVC(C=1.0, gamma="scale", probability=True, class_weight="balanced",
+                                                   random_state=seed)),
+        "knn": make_pipeline(StandardScaler(), KNeighborsClassifier(25, weights="distance")),
     }
+
+DEFAULT_MEMBERS = ("hist_gb", "extra_trees", "random_forest", "logreg", "svm", "knn")
+_PIPELINE_WEIGHTED = {"logreg": "logisticregression", "svm": "svc"}   # pipeline members that accept sample weights
+_UNWEIGHTED = {"knn"}                                                  # KNN has no sample weights
 
 
 class RobustScreen(ClassifierMixin, BaseEstimator):
-    """Soft vote of four model families trained on real + camera-shifted synthetic rows, then Platt-calibrated on
+    """Soft vote of six model families trained on real + camera-shifted synthetic rows, then Platt-calibrated on
     grouped out-of-fold probabilities of the real rows. `threshold_` and `calibrator_` are set by the training script
     (scripts.train_robust), which owns the cross-validation."""
 
-    def __init__(self, seed: int = 42, names: tuple = ("hist_gb", "extra_trees", "random_forest", "logreg"),
+    def __init__(self, seed: int = 42, names: tuple = DEFAULT_MEMBERS,
                  columns: tuple | None = None):
         self.seed = seed
         self.names = names
@@ -63,12 +74,12 @@ class RobustScreen(ClassifierMixin, BaseEstimator):
         self.models_ = {}
         for n in self.names:
             m = all_members[n]
-            if sample_weight is not None and n != "logreg":
-                m.fit(X, y, sample_weight=sample_weight)
-            elif sample_weight is not None:
-                m.fit(X, y, logisticregression__sample_weight=sample_weight)
-            else:
+            if sample_weight is None or n in _UNWEIGHTED:
                 m.fit(X, y)
+            elif n in _PIPELINE_WEIGHTED:
+                m.fit(X, y, **{f"{_PIPELINE_WEIGHTED[n]}__sample_weight": sample_weight})
+            else:
+                m.fit(X, y, sample_weight=sample_weight)
             self.models_[n] = m
         self.classes_ = np.array([0, 1])
         self.calibrator_ = None

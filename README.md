@@ -1,4 +1,4 @@
-> **December 2026 update:** the Screen models were retrained to stop healthy phone-camera photos coming out anaemic. See [docs/camera_robust_update.md](docs/camera_robust_update.md). New dashboard features (village heatmap, care funnel, before vs after, result card): [docs/dashboard_features.md](docs/dashboard_features.md).
+> **December 2026 update:** the Screen models were retrained to stop healthy phone-camera photos coming out anaemic. See [docs/camera_robust_update.md](docs/camera_robust_update.md). Later the same month: 3,000 patients per site (synthetic augmentation) and a six-model ensemble (adds SVM and KNN), see [docs/data_expansion_update.md](docs/data_expansion_update.md). New dashboard features (village heatmap, care funnel, before vs after, result card): [docs/dashboard_features.md](docs/dashboard_features.md).
 
 # NETRA Hb · Anaemia screening
 

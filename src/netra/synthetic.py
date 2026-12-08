@@ -44,3 +44,67 @@ def make_patients(X: np.ndarray, y: np.ndarray, cols: list[str], n_new: int, rng
                 row["hb"] = float(hb[pa] + l * (hb[pb] - hb[pa])) if not np.isnan(hb[pa] + hb[pb]) else np.nan
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- second generator: Gaussian mixture
+GMM_MAX_COMPONENTS = 4
+HB_CUTOFF = 11.0   # eye labels: anaemic when Hb < 11 g/dL (WHO); synthetic Hb stays on its class's side
+
+
+def _order_percentiles(df: pd.DataFrame, cols: list[str]) -> None:
+    """Keep p10 <= median <= p90 for every feature that has all three (a real photo always does)."""
+    for c in {k.rsplit("_", 1)[0] for k in cols if k.endswith("_p10")}:
+        trio = [f"{c}_p10", f"{c}_med", f"{c}_p90"]
+        if all(t in df for t in trio):
+            df[trio] = np.sort(df[trio].to_numpy(float), axis=1)
+
+
+def make_patients_gmm(X: np.ndarray, y: np.ndarray, cols: list[str], n_new: int, rng: np.random.Generator,
+                      hb: np.ndarray | None = None, normalise: str | None = None) -> pd.DataFrame:
+    """n_new synthetic patients drawn from a Gaussian mixture fitted to each class of the real rows.
+
+    Unlike the SMOTE-style patients (always on a line between two real patients), these come from the whole shape of
+    each class, so they fill gaps between clusters. Each is then seen through a mildly different simulated camera.
+    parent_a / parent_b hold the nearest real patient of the same class, for traceability and fold bookkeeping."""
+    from sklearn.mixture import GaussianMixture
+
+    use_hb = hb is not None and not np.isnan(hb).any()
+    rows = []
+    for cls in np.unique(y):
+        idx = np.flatnonzero(y == cls)
+        m = int(round(n_new * len(idx) / len(y)))
+        if m == 0 or len(idx) < 10:
+            continue
+        D = np.column_stack([X[idx], hb[idx]]) if use_hb else X[idx]
+        mu, sd = D.mean(axis=0), D.std(axis=0) + 1e-9
+        Z = (D - mu) / sd
+        k = int(np.clip(len(idx) // 60, 1, GMM_MAX_COMPONENTS))
+        gm = GaussianMixture(k, covariance_type="full", reg_covar=0.05,
+                             random_state=int(rng.integers(1 << 31))).fit(Z)
+        S = gm.sample(m)[0] * sd + mu
+        S = S[rng.permutation(m)]
+        nearest = ((((S - mu) / sd)[:, None, :] - Z[None, :, :]) ** 2).sum(-1).argmin(axis=1)
+        feats = pd.DataFrame(S[:, :len(cols)], columns=cols)
+        _order_percentiles(feats, cols)
+        for i, r in enumerate(feats.to_dict("records")):
+            x = augment_row_features(r, cols, rng, 1, strength=CAMERA_STRENGTH, normalise=normalise)[0]
+            pa = int(idx[nearest[i]])
+            row = {**dict(zip(cols, x)), "label": int(cls), "parent_a": pa, "parent_b": pa, "generator": "gmm"}
+            if hb is not None:
+                h = float(S[i, -1]) if use_hb else np.nan
+                if use_hb:
+                    h = min(h, HB_CUTOFF - 0.05) if cls == 1 else max(h, HB_CUTOFF)
+                row["hb"] = h
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def make_mixed(X, y, cols, n_new, rng, hb=None, normalise=None, gmm_share: float = 0.5) -> pd.DataFrame:
+    """Half SMOTE-style patients, half Gaussian-mixture patients (by default)."""
+    n_gmm = int(round(n_new * gmm_share))
+    a = make_patients(X, y, cols, n_new - n_gmm, rng, hb=hb, normalise=normalise).assign(generator="smote")
+    b = make_patients_gmm(X, y, cols, n_gmm, rng, hb=hb, normalise=normalise)
+    return pd.concat([a, b], ignore_index=True)
+
+
+GENERATORS = {"smote": make_patients, "gmm": make_patients_gmm, "mix": make_mixed}
