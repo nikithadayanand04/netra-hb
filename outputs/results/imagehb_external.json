@@ -1,21 +1,21 @@
 {
   "eye": {
-    "photos": 52,
+    "photos": 51,
     "children": 26,
     "anaemic_photos": 26,
-    "auc": 0.5488165680473374,
-    "sensitivity": 0.6538461538461539,
-    "specificity": 0.3076923076923077,
-    "spearman_p_vs_hb": -0.10934905934387022
+    "auc": 0.5553846153846154,
+    "sensitivity": 0.6153846153846154,
+    "specificity": 0.4,
+    "spearman_p_vs_hb": 0.06266430800657469
   },
   "nail": {
-    "photos": 50,
-    "children": 26,
-    "anaemic_photos": 26,
-    "auc": 0.5817307692307692,
-    "sensitivity": 0.8846153846153846,
-    "specificity": 0.25,
-    "spearman_p_vs_hb": -0.16072735813494926
+    "photos": 23,
+    "children": 23,
+    "anaemic_photos": 12,
+    "auc": 0.5,
+    "sensitivity": 0.5833333333333334,
+    "specificity": 0.18181818181818177,
+    "spearman_p_vs_hb": -0.13798226334372207
   },
   "palm": {
     "photos": 52,

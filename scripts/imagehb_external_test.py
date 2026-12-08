@@ -6,8 +6,8 @@ Source: ImageHB sample (https://bdtd.github.io/ImageHB, Google Drive "DATASET SA
 blood count. Licence not stated by the authors: used here for research evaluation only, not for training.
 
 The photos are uncropped phone photos, so the tissue is selected the way the app does it (screening.grow_region from
-one tap). The tap is automated: eyelid = most reddish point (CIELAB a*), palm = image centre, nail = brightest pinkish
-point. Overlays are written so every selection can be checked; selections listed in BAD_SELECTION are left out.
+one tap). Palm: tap at the image centre. Nail (left hand): taps picked by hand, one nail plate per photo. Eyelid: the
+largest clearly pink, not-dark patch (eye_band). Overlays are written so every selection can be checked; selections listed in BAD_SELECTION are left out.
 Labels: WHO cut-offs by age and sex (scripts.ingest_external.who_cutoff).
 """
 from __future__ import annotations
@@ -29,9 +29,15 @@ from netra import screening
 from netra.masks import load_image
 from scripts.ingest_external import who_cutoff
 
-SITES = {"eye": ("left_eye", "right_eye"), "nail": ("left_nail", "right_nail"), "palm": ("palm_left", "palm_right")}
+SITES = {"eye": ("left_eye", "right_eye"), "nail": ("left_nail",), "palm": ("palm_left", "palm_right")}
+# nail: one clear nail plate per photo, picked by hand on a gridded contact sheet (fractions of width, height)
+NAIL_TAPS = {1: (.45, .78), 2: (.50, .80), 3: (.45, .38), 4: (.40, .40), 5: (.58, .60), 6: (.60, .48), 7: (.40, .70),
+             8: (.48, .56), 9: (.40, .72), 10: (.48, .60), 11: (.45, .55), 12: (.60, .55), 13: (.55, .62),
+             14: (.82, .15), 15: (.45, .42), 16: (.68, .45), 17: (.22, .40), 18: (.72, .75), 19: (.35, .55),
+             20: (.70, .68), 21: (.48, .58), 22: (.35, .42), 23: (.20, .25), 24: (.55, .35), 25: (.65, .16),
+             26: (.65, .68)}
 MAX_SIDE = 900
-BAD_SELECTION: set[str] = set()   # "folder/N" entries whose automatic tap missed the tissue (filled after review)
+BAD_SELECTION = {"left_eye/15", "left_nail/7", "left_nail/11", "left_nail/13"}   # selection leaked off the tissue (overlay review)
 
 
 def tap(rgb: np.ndarray, site: str) -> tuple[int, int]:
@@ -45,6 +51,22 @@ def tap(rgb: np.ndarray, site: str) -> tuple[int, int]:
     score = np.where(inner, score, -np.inf)
     y, x = np.unravel_index(np.argmax(score), score.shape)
     return int(x), int(y)
+
+
+def eye_band(rgb: np.ndarray) -> np.ndarray | None:
+    """The everted lower eyelid: the largest connected patch that is both clearly pink (high CIELAB a*) and not dark
+    (lashes, skin shadow). None when nothing plausible is found."""
+    lab = cv2.cvtColor(cv2.GaussianBlur(rgb, (9, 9), 0), cv2.COLOR_RGB2LAB).astype(float)
+    L, a = lab[..., 0], lab[..., 1]
+    cand = (a > np.percentile(a, 85)) & (L > np.percentile(L, 35))
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    cand = cv2.morphologyEx(cv2.morphologyEx(cand.astype(np.uint8), cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
+    n, lbl, stats, _ = cv2.connectedComponentsWithStats(cand)
+    if n < 2:
+        return None
+    big = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    region = lbl == big
+    return region if region.sum() >= config.MIN_PIXELS else None
 
 
 def age_years(row) -> float:
@@ -75,8 +97,16 @@ def main() -> None:
                 s = MAX_SIDE / max(rgb.shape[:2])
                 if s < 1:
                     rgb = cv2.resize(rgb, (round(rgb.shape[1] * s), round(rgb.shape[0] * s)), interpolation=cv2.INTER_AREA)
-                x, y = tap(rgb, site)
-                region = screening.grow_region(rgb, x, y)
+                if site == "nail":
+                    fx, fy = NAIL_TAPS[r[1]]
+                    x, y = int(fx * rgb.shape[1]), int(fy * rgb.shape[0])
+                    region = screening.grow_region(rgb, x, y)
+                elif site == "eye" and (band := eye_band(rgb)) is not None:
+                    region = band
+                    ys, xs = np.nonzero(band); x, y = int(xs.mean()), int(ys.mean())
+                else:
+                    x, y = tap(rgb, site)
+                    region = screening.grow_region(rgb, x, y)
                 photo = screening.analyse_photo(rgb, region, site)
                 if args.overlays:
                     ov = rgb.copy(); ov[region] = (0.5 * ov[region] + [0, 127, 0]).astype(np.uint8)
@@ -85,8 +115,9 @@ def main() -> None:
                     Image.fromarray(ov).save(args.overlays / f"{folder}_{r[1]}.jpg")
                 if photo is None:
                     continue
-                p = screening.probability(bundle, screening.features(photo, bundle))
-                rows.append({"site": site, "photo": key, "child": r[1], "hb": r[8], "label": r.label, "p": p,
+                feats = screening.features(photo, bundle)
+                p = screening.probability(bundle, feats)
+                rows.append({**{f"f_{k}": v for k, v in feats.items()}, "site": site, "photo": key, "child": r[1], "hb": r[8], "label": r.label, "p": p,
                              "refer": int(p >= bundle["threshold"]),
                              "checks_ok": all(c["ok"] for c in photo.checks.values())})
     df = pd.DataFrame(rows)

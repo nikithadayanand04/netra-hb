@@ -96,11 +96,20 @@ Adding it made the nail model worse in all three splits (`outputs/results/nail_e
 
 **Script:** `python -m scripts.imagehb_external_test "<sample folder>" --overlays <dir>`. Labels use WHO cut-offs by age and sex: 13 of the 26 children are anaemic. The tissue is chosen with the app's own tap-and-grow selection, with the tap automated.
 
-**Result** (`outputs/results/imagehb_external.json`):
-| Site | Photos | AUC | Selection quality |
-|---|---|---|---|
-| Palm | 52 | 0.45 | Good: almost every selection covers the palm |
-| Eye | 52 | 0.55 | Unreliable: the automatic tap often caught only a sliver of the eyelid |
-| Nail | 50 | 0.58 | Unreliable: several taps landed on skin or background |
+**Result** (`outputs/results/imagehb_external.json`), after tissue selection was fixed: eyelid = automatic pink-band mask (51 of 52 photos correct), nail = tap points picked by hand on the left-hand photos (23 of 26 correct), palm = centre tap (all correct). Selections that missed the tissue are listed in `BAD_SELECTION` and left out.
 
-The palm models trained on Ghana photos did not carry over to these Indian children's phone photos; the AUC is at chance level. With only 26 children the uncertainty is large (roughly ±0.2), but this is the clearest sign so far that the models need training data from the target population. The full ImageHB set (4,430 Indian children, by request through the website) is the way to get it. The eye and nail figures need taps chosen by hand before they mean anything.
+| Site | Photos | AUC | Sensitivity | Specificity |
+|---|---|---|---|---|
+| Eye | 51 | 0.56 | 0.62 | 0.38 |
+| Nail | 23 | 0.50 | — | — |
+| Palm | 52 | 0.45 | 0.77 | 0.35 |
+
+## Why the models do not transfer, and what was tried
+- **Colour shift.** ImageHB tissue is far less red than the training photos: CIELAB a* is about 9 vs 14 for palm, 6 vs 12.5 for nail and 19 vs 25 for eyelid. The models read this as pallor and refer most children.
+- **Weak signal.** Within the 26 children no colour feature tracks Hb reliably (largest |Spearman ρ| 0.33, not significant). Even within CP-AnemiC the strongest single feature has ρ = 0.21.
+- **Feature sets that cancel a colour cast** (spreads, within-photo contrasts, chromaticity), each with logistic regression and random forest: no combination transferred reliably. The best was 0.68 for one eye model, which is what chance gives among 18 tries on 26 children.
+- **Unlabelled device calibration** (shift the features to the training average, or the average and spread, leaving each child out): this changed the referral balance but not the AUC.
+- **Unfamiliar-photo warning.** It flagged 0% of these photos, because the camera-simulated training copies cover their colour range.
+
+**Conclusion.** With the data available, the models cannot be made to work reliably on phone photos of Indian children. Colour features carry little anaemia signal that survives a change of population and camera. Making that work needs labelled photos from the target population: the full ImageHB set, or locally collected photos with point-of-care Hb, ideally with a colour reference card in each photo. Until then the app should be presented as a research prototype whose results must be confirmed with a blood Hb test, which is how the app already words its results.
+
