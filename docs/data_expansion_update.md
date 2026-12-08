@@ -41,7 +41,7 @@ Full numbers: `outputs/results/robust_models.json`. The mixed-generator run is i
 - **Only new real photos can raise accuracy meaningfully.** The public datasets listed in `scripts/ingest_external.py` (Eyes-defy-anemia, Ghana conjunctiva, the Faridabad set and others) are the way to do that: download them to `data/external/<key>/`, then run `python -m scripts.ingest_external` and `python -m scripts.train_robust`.
 
 ## How to describe the data
-**1,272 real photos** (220 eye, 522 palm, 530 nail), augmented to 3,000 patients per site with synthetic patients and with camera-simulated copies. Synthetic rows are augmentation, not extra real data.
+**1,552 distinct real photos**: eye 500 (220 CP-AnemiC + 280 new Ghana conjunctiva), palm 522, nail 530. The eye model also trains on the Ghana dataset's 3,729 rotated or copied versions and on the 235 Ghana copies of CP-AnemiC images. Every site is augmented with synthetic patients and camera-simulated copies. Copies and synthetic rows are augmentation, not extra real patients. (Before the Ghana addition: 1,272 real photos.)
 
 ## Note
 The new bundles are larger (about 15–30 MB each, previously 5–12 MB) because SVM and KNN store training rows.
@@ -72,6 +72,6 @@ The new bundles are larger (about 15–30 MB each, previously 5–12 MB) because
 
 The improvement appeared in all three splits (`outputs/results/eye_ghana_repeats.json`). The saved model (seed 42) scores 0.760 clean and 0.762 camera-shifted on CP-AnemiC, and 0.799 / 0.783 on the Ghana originals (`outputs/results/robust_models.json`, `by_source`).
 
-**Eye model training data now:** 735 real rows (220 CP-AnemiC + 515 Ghana originals; 455 distinct photos once the 280 new Ghana photos are added to CP-AnemiC), 3,729 dataset copies, 2,265 synthetic patients and camera-simulated copies, for 18,474 training rows in all. The eye bundle is now about 39 MB.
+**Eye model training data now:** 735 real rows (220 CP-AnemiC + 515 Ghana originals; 500 distinct photos: 220 CP-AnemiC + 280 new Ghana), 3,729 dataset copies, 2,265 synthetic patients and camera-simulated copies, for 18,474 training rows in all. The eye bundle is now about 39 MB.
 
 **Caveats.** The Ghana labels are folder labels rather than measured Hb. The Ghana set comes from the same research group as the palm and nail sets.
