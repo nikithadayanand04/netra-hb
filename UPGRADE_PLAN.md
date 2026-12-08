@@ -1,0 +1,7 @@
+# NETRA Hb implementation audit
+
+The original application used Streamlit, local classical photo classifiers and bundled research outputs. Photo inference could produce a referral suggestion and a reference interval. It had no measured blood Hb register, patient visit register or clinically versioned blood Hb classification engine. A prior classroom build supplied a general incident workspace with fictional incident data. That workspace and its sample files are excluded from this package. The photo research remains available through its own link. The shared local account service and database migrations preserve access for existing local accounts.
+
+The anaemia workspace adds measured-result entry, versioned interpretation, draft and repeat handling, patient explanation, a referral and follow-up worklist, an append-only log of documented treatment events, daily counts, aggregate analytics, and report and CSV support. Eight synthetic rural Hb collections install on demand. All clinical records are local and account-scoped. The optional loopback API uses the same rules and provides anonymous counts.
+
+The guide records the guideline sources, offline limits, demonstration counts and field deployment requirements. Tests exercise Hb boundaries, unit conversions, waiting and review states, household and treatment tallies, authorisation, import idempotence, the API and navigation. Clinical review, device validation and multi-device synchronisation are separate deployment work.

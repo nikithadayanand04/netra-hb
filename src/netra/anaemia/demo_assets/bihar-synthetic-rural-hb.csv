@@ -1,0 +1,114 @@
+beneficiary_id,name,area,household,visit_date,age_months,sex,context,trimester,lactation_months,altitude_m,smoking,hb_value,hb_unit,method,quality_confirmed,source_ref
+D06-00-00,Demo beneficiary D06-00-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-01-01,16,Female,Not pregnant / not early lactation,,,60,No,11.7,g/dL,Venous laboratory Hb,yes,Fictional test D06-00-00
+D06-00-01,Demo beneficiary D06-00-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-01-04,39,Male,Not applicable,,,60,No,69,g/L,Capillary blood Hb,yes,Fictional test D06-00-01
+D06-00-02,Demo beneficiary D06-00-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-01-07,91,Female,Not pregnant / not early lactation,,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-00-02
+D06-00-03,Demo beneficiary D06-00-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-01-10,158,Male,Not applicable,,,60,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D06-00-03
+D06-00-04,Demo beneficiary D06-00-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-01-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-00-04
+D06-00-05,Demo beneficiary D06-00-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-01-16,315,Female,Pregnant,2,,60,No,102,g/L,Capillary blood Hb,yes,Fictional test D06-00-05
+D06-00-06,Demo beneficiary D06-00-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-01-19,350,Female,Pregnant,3,,60,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D06-00-06
+D06-00-07,Demo beneficiary D06-00-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-01-22,332,Female,Early lactation,,2,60,No,8.3,g/dL,Capillary blood Hb,yes,Fictional test D06-00-07
+D06-00-08,Demo beneficiary D06-00-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-01-25,410,Female,Not pregnant / not early lactation,,,60,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D06-00-08
+D06-00-09,Demo beneficiary D06-00-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-01-28,480,Male,Not applicable,,,60,No,138,g/L,Venous laboratory Hb,yes,Fictional test D06-00-09
+D06-01-00,Demo beneficiary D06-01-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-02-01,16,Female,Not pregnant / not early lactation,,,60,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D06-01-00
+D06-01-01,Demo beneficiary D06-01-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-02-04,39,Male,Not applicable,,,60,No,65,g/L,Capillary blood Hb,yes,Fictional test D06-01-01
+D06-01-02,Demo beneficiary D06-01-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-02-07,91,Female,Not pregnant / not early lactation,,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-01-02
+D06-01-03,Demo beneficiary D06-01-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-02-10,158,Male,Not applicable,,,60,No,11.7,g/dL,Venous laboratory Hb,no,Fictional test D06-01-03
+D06-01-04,Demo beneficiary D06-01-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-02-13,246,Female,Pregnant,1,,60,No,10.7,g/dL,Capillary blood Hb,yes,Fictional test D06-01-04
+D06-01-05,Demo beneficiary D06-01-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-02-16,315,Female,Pregnant,2,,60,No,99,g/L,Capillary blood Hb,yes,Fictional test D06-01-05
+D06-01-06,Demo beneficiary D06-01-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-02-19,350,Female,Pregnant,3,,60,No,12.2,g/dL,Venous laboratory Hb,yes,Fictional test D06-01-06
+D06-01-07,Demo beneficiary D06-01-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-02-22,332,Female,Early lactation,,2,60,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D06-01-07
+D06-01-08,Demo beneficiary D06-01-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-02-25,410,Female,Not pregnant / not early lactation,,,60,No,13.0,g/dL,Capillary blood Hb,yes,Fictional test D06-01-08
+D06-01-09,Demo beneficiary D06-01-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-02-28,480,Male,Not applicable,,,60,No,,g/L,Venous laboratory Hb,yes,Fictional test D06-01-09
+D06-02-00,Demo beneficiary D06-02-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-03-01,16,Female,Not pregnant / not early lactation,,,60,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D06-02-00
+D06-02-01,Demo beneficiary D06-02-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-03-04,39,Male,Not applicable,,,60,No,66,g/L,Capillary blood Hb,yes,Fictional test D06-02-01
+D06-02-02,Demo beneficiary D06-02-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-03-07,91,Female,Not pregnant / not early lactation,,,60,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D06-02-02
+D06-02-03,Demo beneficiary D06-02-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-03-10,158,Male,Not applicable,,,60,No,11.8,g/dL,Venous laboratory Hb,no,Fictional test D06-02-03
+D06-02-04,Demo beneficiary D06-02-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-03-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-02-04
+D06-02-05,Demo beneficiary D06-02-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-03-16,315,Female,Pregnant,2,,60,No,100,g/L,Capillary blood Hb,yes,Fictional test D06-02-05
+D06-02-06,Demo beneficiary D06-02-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-03-19,350,Female,Pregnant,3,,60,No,11.9,g/dL,Venous laboratory Hb,yes,Fictional test D06-02-06
+D06-02-07,Demo beneficiary D06-02-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-03-22,332,Female,Early lactation,,2,60,No,8.3,g/dL,Capillary blood Hb,yes,Fictional test D06-02-07
+D06-02-08,Demo beneficiary D06-02-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-03-25,410,Female,Not pregnant / not early lactation,,,60,No,13.0,g/dL,Capillary blood Hb,yes,Fictional test D06-02-08
+D06-02-09,Demo beneficiary D06-02-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-03-28,480,Male,Not applicable,,,60,No,138,g/L,Venous laboratory Hb,yes,Fictional test D06-02-09
+D06-03-00,Demo beneficiary D06-03-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-04-01,16,Female,Not pregnant / not early lactation,,,60,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D06-03-00
+D06-03-01,Demo beneficiary D06-03-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-04-04,39,Male,Not applicable,,,60,No,66,g/L,Capillary blood Hb,yes,Fictional test D06-03-01
+D06-03-02,Demo beneficiary D06-03-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-04-07,91,Female,Not pregnant / not early lactation,,,60,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D06-03-02
+D06-03-03,Demo beneficiary D06-03-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-04-10,158,Male,Not applicable,,,60,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D06-03-03
+D06-03-04,Demo beneficiary D06-03-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-04-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-03-04
+D06-03-05,Demo beneficiary D06-03-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-04-16,315,Female,Pregnant,2,,60,No,99,g/L,Capillary blood Hb,yes,Fictional test D06-03-05
+D06-03-06,Demo beneficiary D06-03-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-04-19,350,Female,Pregnant,3,,60,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D06-03-06
+D06-03-07,Demo beneficiary D06-03-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-04-22,332,Female,Early lactation,,2,60,No,8.5,g/dL,Capillary blood Hb,yes,Fictional test D06-03-07
+D06-03-08,Demo beneficiary D06-03-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-04-25,410,Female,Not pregnant / not early lactation,,,60,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D06-03-08
+D06-03-09,Demo beneficiary D06-03-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-04-28,480,Male,Not applicable,,,60,No,142,g/L,Venous laboratory Hb,yes,Fictional test D06-03-09
+D06-04-00,Demo beneficiary D06-04-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-05-01,16,Female,Not pregnant / not early lactation,,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-04-00
+D06-04-01,Demo beneficiary D06-04-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-05-04,39,Male,Not applicable,,,60,No,65,g/L,Capillary blood Hb,yes,Fictional test D06-04-01
+D06-04-02,Demo beneficiary D06-04-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-05-07,91,Female,Not pregnant / not early lactation,,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-04-02
+D06-04-03,Demo beneficiary D06-04-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-05-10,158,Male,Not applicable,,,60,No,11.7,g/dL,Venous laboratory Hb,no,Fictional test D06-04-03
+D06-04-04,Demo beneficiary D06-04-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-05-13,246,Female,Pregnant,1,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-04-04
+D06-04-05,Demo beneficiary D06-04-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-05-16,315,Female,Pregnant,2,,60,No,96,g/L,Capillary blood Hb,yes,Fictional test D06-04-05
+D06-04-06,Demo beneficiary D06-04-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-05-19,350,Female,Pregnant,3,,60,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D06-04-06
+D06-04-07,Demo beneficiary D06-04-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-05-22,332,Female,Early lactation,,2,60,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D06-04-07
+D06-04-08,Demo beneficiary D06-04-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-05-25,410,Female,Not pregnant / not early lactation,,,60,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D06-04-08
+D06-04-09,Demo beneficiary D06-04-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-05-28,480,Male,Not applicable,,,60,No,,g/L,Venous laboratory Hb,yes,Fictional test D06-04-09
+D06-05-00,Demo beneficiary D06-05-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-06-01,16,Female,Not pregnant / not early lactation,,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-05-00
+D06-05-01,Demo beneficiary D06-05-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-06-04,39,Male,Not applicable,,,60,No,65,g/L,Capillary blood Hb,yes,Fictional test D06-05-01
+D06-05-02,Demo beneficiary D06-05-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-06-07,91,Female,Not pregnant / not early lactation,,,60,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D06-05-02
+D06-05-03,Demo beneficiary D06-05-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-06-10,158,Male,Not applicable,,,60,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D06-05-03
+D06-05-04,Demo beneficiary D06-05-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-06-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-05-04
+D06-05-05,Demo beneficiary D06-05-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-06-16,315,Female,Pregnant,2,,60,No,96,g/L,Capillary blood Hb,yes,Fictional test D06-05-05
+D06-05-06,Demo beneficiary D06-05-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-06-19,350,Female,Pregnant,3,,60,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D06-05-06
+D06-05-07,Demo beneficiary D06-05-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-06-22,332,Female,Early lactation,,2,60,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D06-05-07
+D06-05-08,Demo beneficiary D06-05-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-06-25,410,Female,Not pregnant / not early lactation,,,60,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D06-05-08
+D06-05-09,Demo beneficiary D06-05-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-06-28,480,Male,Not applicable,,,60,No,140,g/L,Venous laboratory Hb,yes,Fictional test D06-05-09
+D06-06-00,Demo beneficiary D06-06-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-07-01,16,Female,Not pregnant / not early lactation,,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-06-00
+D06-06-01,Demo beneficiary D06-06-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-07-04,39,Male,Not applicable,,,60,No,63,g/L,Capillary blood Hb,yes,Fictional test D06-06-01
+D06-06-02,Demo beneficiary D06-06-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-07-07,91,Female,Not pregnant / not early lactation,,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-06-02
+D06-06-03,Demo beneficiary D06-06-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-07-10,158,Male,Not applicable,,,60,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D06-06-03
+D06-06-04,Demo beneficiary D06-06-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-07-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-06-04
+D06-06-05,Demo beneficiary D06-06-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-07-16,315,Female,Pregnant,2,,60,No,102,g/L,Capillary blood Hb,yes,Fictional test D06-06-05
+D06-06-06,Demo beneficiary D06-06-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-07-19,350,Female,Pregnant,3,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-06-06
+D06-06-07,Demo beneficiary D06-06-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-07-22,332,Female,Early lactation,,2,60,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D06-06-07
+D06-06-08,Demo beneficiary D06-06-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-07-25,410,Female,Not pregnant / not early lactation,,,60,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D06-06-08
+D06-06-08,Demo beneficiary D06-06-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-08-25,411,Female,Not pregnant / not early lactation,,,60,No,13.0,g/dL,Capillary blood Hb,yes,Fictional repeat D06-06-08
+D06-06-09,Demo beneficiary D06-06-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-07-28,480,Male,Not applicable,,,60,No,138,g/L,Venous laboratory Hb,yes,Fictional test D06-06-09
+D06-07-00,Demo beneficiary D06-07-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-08-01,16,Female,Not pregnant / not early lactation,,,60,No,11.7,g/dL,Venous laboratory Hb,yes,Fictional test D06-07-00
+D06-07-01,Demo beneficiary D06-07-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-08-04,39,Male,Not applicable,,,60,No,63,g/L,Capillary blood Hb,yes,Fictional test D06-07-01
+D06-07-02,Demo beneficiary D06-07-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-08-07,91,Female,Not pregnant / not early lactation,,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-07-02
+D06-07-03,Demo beneficiary D06-07-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-08-10,158,Male,Not applicable,,,60,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D06-07-03
+D06-07-04,Demo beneficiary D06-07-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-08-13,246,Female,Pregnant,1,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-07-04
+D06-07-05,Demo beneficiary D06-07-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-08-16,315,Female,Pregnant,2,,60,No,98,g/L,Capillary blood Hb,yes,Fictional test D06-07-05
+D06-07-06,Demo beneficiary D06-07-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-08-19,350,Female,Pregnant,3,,60,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D06-07-06
+D06-07-07,Demo beneficiary D06-07-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-08-22,332,Female,Early lactation,,2,60,No,8.9,g/dL,Capillary blood Hb,yes,Fictional test D06-07-07
+D06-07-08,Demo beneficiary D06-07-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-08-25,410,Female,Not pregnant / not early lactation,,,60,No,13.3,g/dL,Capillary blood Hb,yes,Fictional test D06-07-08
+D06-07-09,Demo beneficiary D06-07-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-08-28,480,Male,Not applicable,,,60,No,,g/L,Venous laboratory Hb,yes,Fictional test D06-07-09
+D06-08-00,Demo beneficiary D06-08-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-09-01,16,Female,Not pregnant / not early lactation,,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-08-00
+D06-08-01,Demo beneficiary D06-08-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-09-04,39,Male,Not applicable,,,60,No,69,g/L,Capillary blood Hb,yes,Fictional test D06-08-01
+D06-08-02,Demo beneficiary D06-08-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-09-07,91,Female,Not pregnant / not early lactation,,,60,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D06-08-02
+D06-08-03,Demo beneficiary D06-08-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-09-10,158,Male,Not applicable,,,60,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D06-08-03
+D06-08-04,Demo beneficiary D06-08-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-09-13,246,Female,Pregnant,1,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-08-04
+D06-08-05,Demo beneficiary D06-08-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-09-16,315,Female,Pregnant,2,,60,No,98,g/L,Capillary blood Hb,yes,Fictional test D06-08-05
+D06-08-06,Demo beneficiary D06-08-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-09-19,350,Female,Pregnant,3,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-08-06
+D06-08-07,Demo beneficiary D06-08-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-09-22,332,Female,Early lactation,,2,60,No,8.9,g/dL,Capillary blood Hb,yes,Fictional test D06-08-07
+D06-08-08,Demo beneficiary D06-08-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-09-25,410,Female,Not pregnant / not early lactation,,,60,No,12.9,g/dL,Capillary blood Hb,yes,Fictional test D06-08-08
+D06-08-08,Demo beneficiary D06-08-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-10-26,411,Female,Not pregnant / not early lactation,,,60,No,13.2,g/dL,Capillary blood Hb,yes,Fictional repeat D06-08-08
+D06-08-09,Demo beneficiary D06-08-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-09-28,480,Male,Not applicable,,,60,No,138,g/L,Venous laboratory Hb,yes,Fictional test D06-08-09
+D06-09-00,Demo beneficiary D06-09-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-10-01,16,Female,Not pregnant / not early lactation,,,60,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D06-09-00
+D06-09-01,Demo beneficiary D06-09-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-10-04,39,Male,Not applicable,,,60,No,66,g/L,Capillary blood Hb,yes,Fictional test D06-09-01
+D06-09-02,Demo beneficiary D06-09-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-10-07,91,Female,Not pregnant / not early lactation,,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-09-02
+D06-09-03,Demo beneficiary D06-09-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-10-10,158,Male,Not applicable,,,60,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D06-09-03
+D06-09-04,Demo beneficiary D06-09-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-10-13,246,Female,Pregnant,1,,60,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D06-09-04
+D06-09-05,Demo beneficiary D06-09-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-10-16,315,Female,Pregnant,2,,60,No,99,g/L,Capillary blood Hb,yes,Fictional test D06-09-05
+D06-09-06,Demo beneficiary D06-09-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-10-19,350,Female,Pregnant,3,,60,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D06-09-06
+D06-09-07,Demo beneficiary D06-09-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-10-22,332,Female,Early lactation,,2,60,No,8.3,g/dL,Capillary blood Hb,yes,Fictional test D06-09-07
+D06-09-08,Demo beneficiary D06-09-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-10-25,410,Female,Not pregnant / not early lactation,,,60,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D06-09-08
+D06-09-08,Demo beneficiary D06-09-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-11-25,411,Female,Not pregnant / not early lactation,,,60,No,13.4,g/dL,Capillary blood Hb,yes,Fictional repeat D06-09-08
+D06-09-09,Demo beneficiary D06-09-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-10-28,480,Male,Not applicable,,,60,No,140,g/L,Venous laboratory Hb,yes,Fictional test D06-09-09
+D06-10-00,Demo beneficiary D06-10-00,"Bihar, Demo village BR-01",D06-HOME-00,2026-11-01,16,Female,Not pregnant / not early lactation,,,60,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D06-10-00
+D06-10-01,Demo beneficiary D06-10-01,"Bihar, Demo village BR-01",D06-HOME-00,2026-11-04,39,Male,Not applicable,,,60,No,66,g/L,Capillary blood Hb,yes,Fictional test D06-10-01
+D06-10-02,Demo beneficiary D06-10-02,"Bihar, Demo village BR-01",D06-HOME-01,2026-11-07,91,Female,Not pregnant / not early lactation,,,60,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D06-10-02
+D06-10-03,Demo beneficiary D06-10-03,"Bihar, Demo village BR-01",D06-HOME-01,2026-11-10,158,Male,Not applicable,,,60,No,11.5,g/dL,Venous laboratory Hb,no,Fictional test D06-10-03
+D06-10-04,Demo beneficiary D06-10-04,"Bihar, Demo village BR-01",D06-HOME-02,2026-11-30,246,Female,Pregnant,1,,60,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D06-10-04
+D06-10-05,Demo beneficiary D06-10-05,"Bihar, Demo village BR-01",D06-HOME-02,2026-11-30,315,Female,Pregnant,2,,60,No,98,g/L,Capillary blood Hb,yes,Fictional test D06-10-05
+D06-10-06,Demo beneficiary D06-10-06,"Bihar, Demo village BR-01",D06-HOME-03,2026-11-30,350,Female,Pregnant,3,,60,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D06-10-06
+D06-10-07,Demo beneficiary D06-10-07,"Bihar, Demo village BR-01",D06-HOME-03,2026-11-30,332,Female,Early lactation,,2,60,No,8.5,g/dL,Capillary blood Hb,yes,Fictional test D06-10-07
+D06-10-08,Demo beneficiary D06-10-08,"Bihar, Demo village BR-01",D06-HOME-04,2026-11-30,410,Female,Not pregnant / not early lactation,,,60,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D06-10-08
+D06-10-09,Demo beneficiary D06-10-09,"Bihar, Demo village BR-01",D06-HOME-04,2026-11-30,480,Male,Not applicable,,,60,No,,g/L,Venous laboratory Hb,yes,Fictional test D06-10-09

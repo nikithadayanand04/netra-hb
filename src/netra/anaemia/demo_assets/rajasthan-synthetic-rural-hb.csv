@@ -1,0 +1,114 @@
+beneficiary_id,name,area,household,visit_date,age_months,sex,context,trimester,lactation_months,altitude_m,smoking,hb_value,hb_unit,method,quality_confirmed,source_ref
+D04-00-00,Demo beneficiary D04-00-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-01-01,16,Female,Not pregnant / not early lactation,,,360,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D04-00-00
+D04-00-01,Demo beneficiary D04-00-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-01-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-00-01
+D04-00-02,Demo beneficiary D04-00-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-01-07,91,Female,Not pregnant / not early lactation,,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-00-02
+D04-00-03,Demo beneficiary D04-00-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-01-10,158,Male,Not applicable,,,360,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D04-00-03
+D04-00-04,Demo beneficiary D04-00-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-01-13,246,Female,Pregnant,1,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-00-04
+D04-00-05,Demo beneficiary D04-00-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-01-16,315,Female,Pregnant,2,,360,No,99,g/L,Capillary blood Hb,yes,Fictional test D04-00-05
+D04-00-06,Demo beneficiary D04-00-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-01-19,350,Female,Pregnant,3,,360,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D04-00-06
+D04-00-07,Demo beneficiary D04-00-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-01-22,332,Female,Early lactation,,2,360,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D04-00-07
+D04-00-08,Demo beneficiary D04-00-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-01-25,410,Female,Not pregnant / not early lactation,,,360,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D04-00-08
+D04-00-09,Demo beneficiary D04-00-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-01-28,480,Male,Not applicable,,,360,No,138,g/L,Venous laboratory Hb,yes,Fictional test D04-00-09
+D04-01-00,Demo beneficiary D04-01-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-02-01,16,Female,Not pregnant / not early lactation,,,360,No,11.9,g/dL,Venous laboratory Hb,yes,Fictional test D04-01-00
+D04-01-01,Demo beneficiary D04-01-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-02-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-01-01
+D04-01-02,Demo beneficiary D04-01-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-02-07,91,Female,Not pregnant / not early lactation,,,360,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D04-01-02
+D04-01-03,Demo beneficiary D04-01-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-02-10,158,Male,Not applicable,,,360,No,11.8,g/dL,Venous laboratory Hb,no,Fictional test D04-01-03
+D04-01-04,Demo beneficiary D04-01-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-02-13,246,Female,Pregnant,1,,360,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D04-01-04
+D04-01-05,Demo beneficiary D04-01-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-02-16,315,Female,Pregnant,2,,360,No,100,g/L,Capillary blood Hb,yes,Fictional test D04-01-05
+D04-01-06,Demo beneficiary D04-01-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-02-19,350,Female,Pregnant,3,,360,No,12.2,g/dL,Venous laboratory Hb,yes,Fictional test D04-01-06
+D04-01-07,Demo beneficiary D04-01-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-02-22,332,Female,Early lactation,,2,360,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D04-01-07
+D04-01-08,Demo beneficiary D04-01-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-02-25,410,Female,Not pregnant / not early lactation,,,360,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D04-01-08
+D04-01-09,Demo beneficiary D04-01-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-02-28,480,Male,Not applicable,,,360,No,,g/L,Venous laboratory Hb,yes,Fictional test D04-01-09
+D04-02-00,Demo beneficiary D04-02-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-03-01,16,Female,Not pregnant / not early lactation,,,360,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D04-02-00
+D04-02-01,Demo beneficiary D04-02-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-03-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-02-01
+D04-02-02,Demo beneficiary D04-02-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-03-07,91,Female,Not pregnant / not early lactation,,,360,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D04-02-02
+D04-02-03,Demo beneficiary D04-02-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-03-10,158,Male,Not applicable,,,360,No,11.7,g/dL,Venous laboratory Hb,no,Fictional test D04-02-03
+D04-02-04,Demo beneficiary D04-02-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-03-13,246,Female,Pregnant,1,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-02-04
+D04-02-05,Demo beneficiary D04-02-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-03-16,315,Female,Pregnant,2,,360,No,98,g/L,Capillary blood Hb,yes,Fictional test D04-02-05
+D04-02-06,Demo beneficiary D04-02-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-03-19,350,Female,Pregnant,3,,360,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D04-02-06
+D04-02-07,Demo beneficiary D04-02-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-03-22,332,Female,Early lactation,,2,360,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D04-02-07
+D04-02-08,Demo beneficiary D04-02-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-03-25,410,Female,Not pregnant / not early lactation,,,360,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D04-02-08
+D04-02-09,Demo beneficiary D04-02-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-03-28,480,Male,Not applicable,,,360,No,142,g/L,Venous laboratory Hb,yes,Fictional test D04-02-09
+D04-03-00,Demo beneficiary D04-03-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-04-01,16,Female,Not pregnant / not early lactation,,,360,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D04-03-00
+D04-03-01,Demo beneficiary D04-03-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-04-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-03-01
+D04-03-02,Demo beneficiary D04-03-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-04-07,91,Female,Not pregnant / not early lactation,,,360,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D04-03-02
+D04-03-03,Demo beneficiary D04-03-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-04-10,158,Male,Not applicable,,,360,No,11.8,g/dL,Venous laboratory Hb,no,Fictional test D04-03-03
+D04-03-04,Demo beneficiary D04-03-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-04-13,246,Female,Pregnant,1,,360,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D04-03-04
+D04-03-05,Demo beneficiary D04-03-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-04-16,315,Female,Pregnant,2,,360,No,99,g/L,Capillary blood Hb,yes,Fictional test D04-03-05
+D04-03-06,Demo beneficiary D04-03-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-04-19,350,Female,Pregnant,3,,360,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D04-03-06
+D04-03-07,Demo beneficiary D04-03-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-04-22,332,Female,Early lactation,,2,360,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D04-03-07
+D04-03-08,Demo beneficiary D04-03-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-04-25,410,Female,Not pregnant / not early lactation,,,360,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D04-03-08
+D04-03-09,Demo beneficiary D04-03-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-04-28,480,Male,Not applicable,,,360,No,144,g/L,Venous laboratory Hb,yes,Fictional test D04-03-09
+D04-04-00,Demo beneficiary D04-04-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-05-01,16,Female,Not pregnant / not early lactation,,,360,No,11.7,g/dL,Venous laboratory Hb,yes,Fictional test D04-04-00
+D04-04-01,Demo beneficiary D04-04-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-05-04,39,Male,Not applicable,,,360,No,66,g/L,Capillary blood Hb,yes,Fictional test D04-04-01
+D04-04-02,Demo beneficiary D04-04-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-05-07,91,Female,Not pregnant / not early lactation,,,360,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D04-04-02
+D04-04-03,Demo beneficiary D04-04-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-05-10,158,Male,Not applicable,,,360,No,11.9,g/dL,Venous laboratory Hb,no,Fictional test D04-04-03
+D04-04-04,Demo beneficiary D04-04-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-05-13,246,Female,Pregnant,1,,360,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D04-04-04
+D04-04-05,Demo beneficiary D04-04-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-05-16,315,Female,Pregnant,2,,360,No,98,g/L,Capillary blood Hb,yes,Fictional test D04-04-05
+D04-04-06,Demo beneficiary D04-04-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-05-19,350,Female,Pregnant,3,,360,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D04-04-06
+D04-04-07,Demo beneficiary D04-04-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-05-22,332,Female,Early lactation,,2,360,No,8.5,g/dL,Capillary blood Hb,yes,Fictional test D04-04-07
+D04-04-08,Demo beneficiary D04-04-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-05-25,410,Female,Not pregnant / not early lactation,,,360,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D04-04-08
+D04-04-09,Demo beneficiary D04-04-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-05-28,480,Male,Not applicable,,,360,No,,g/L,Venous laboratory Hb,yes,Fictional test D04-04-09
+D04-05-00,Demo beneficiary D04-05-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-06-01,16,Female,Not pregnant / not early lactation,,,360,No,11.7,g/dL,Venous laboratory Hb,yes,Fictional test D04-05-00
+D04-05-01,Demo beneficiary D04-05-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-06-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-05-01
+D04-05-02,Demo beneficiary D04-05-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-06-07,91,Female,Not pregnant / not early lactation,,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-05-02
+D04-05-03,Demo beneficiary D04-05-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-06-10,158,Male,Not applicable,,,360,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D04-05-03
+D04-05-04,Demo beneficiary D04-05-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-06-13,246,Female,Pregnant,1,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-05-04
+D04-05-05,Demo beneficiary D04-05-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-06-16,315,Female,Pregnant,2,,360,No,96,g/L,Capillary blood Hb,yes,Fictional test D04-05-05
+D04-05-06,Demo beneficiary D04-05-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-06-19,350,Female,Pregnant,3,,360,No,11.9,g/dL,Venous laboratory Hb,yes,Fictional test D04-05-06
+D04-05-07,Demo beneficiary D04-05-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-06-22,332,Female,Early lactation,,2,360,No,8.9,g/dL,Capillary blood Hb,yes,Fictional test D04-05-07
+D04-05-08,Demo beneficiary D04-05-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-06-25,410,Female,Not pregnant / not early lactation,,,360,No,12.9,g/dL,Capillary blood Hb,yes,Fictional test D04-05-08
+D04-05-09,Demo beneficiary D04-05-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-06-28,480,Male,Not applicable,,,360,No,144,g/L,Venous laboratory Hb,yes,Fictional test D04-05-09
+D04-06-00,Demo beneficiary D04-06-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-07-01,16,Female,Not pregnant / not early lactation,,,360,No,11.9,g/dL,Venous laboratory Hb,yes,Fictional test D04-06-00
+D04-06-01,Demo beneficiary D04-06-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-07-04,39,Male,Not applicable,,,360,No,67,g/L,Capillary blood Hb,yes,Fictional test D04-06-01
+D04-06-02,Demo beneficiary D04-06-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-07-07,91,Female,Not pregnant / not early lactation,,,360,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D04-06-02
+D04-06-03,Demo beneficiary D04-06-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-07-10,158,Male,Not applicable,,,360,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D04-06-03
+D04-06-04,Demo beneficiary D04-06-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-07-13,246,Female,Pregnant,1,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-06-04
+D04-06-05,Demo beneficiary D04-06-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-07-16,315,Female,Pregnant,2,,360,No,102,g/L,Capillary blood Hb,yes,Fictional test D04-06-05
+D04-06-06,Demo beneficiary D04-06-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-07-19,350,Female,Pregnant,3,,360,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D04-06-06
+D04-06-07,Demo beneficiary D04-06-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-07-22,332,Female,Early lactation,,2,360,No,8.9,g/dL,Capillary blood Hb,yes,Fictional test D04-06-07
+D04-06-08,Demo beneficiary D04-06-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-07-25,410,Female,Not pregnant / not early lactation,,,360,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D04-06-08
+D04-06-08,Demo beneficiary D04-06-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-08-25,411,Female,Not pregnant / not early lactation,,,360,No,13.0,g/dL,Capillary blood Hb,yes,Fictional repeat D04-06-08
+D04-06-09,Demo beneficiary D04-06-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-07-28,480,Male,Not applicable,,,360,No,144,g/L,Venous laboratory Hb,yes,Fictional test D04-06-09
+D04-07-00,Demo beneficiary D04-07-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-08-01,16,Female,Not pregnant / not early lactation,,,360,No,11.9,g/dL,Venous laboratory Hb,yes,Fictional test D04-07-00
+D04-07-01,Demo beneficiary D04-07-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-08-04,39,Male,Not applicable,,,360,No,66,g/L,Capillary blood Hb,yes,Fictional test D04-07-01
+D04-07-02,Demo beneficiary D04-07-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-08-07,91,Female,Not pregnant / not early lactation,,,360,No,10.7,g/dL,Capillary blood Hb,yes,Fictional test D04-07-02
+D04-07-03,Demo beneficiary D04-07-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-08-10,158,Male,Not applicable,,,360,No,11.8,g/dL,Venous laboratory Hb,no,Fictional test D04-07-03
+D04-07-04,Demo beneficiary D04-07-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-08-13,246,Female,Pregnant,1,,360,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D04-07-04
+D04-07-05,Demo beneficiary D04-07-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-08-16,315,Female,Pregnant,2,,360,No,99,g/L,Capillary blood Hb,yes,Fictional test D04-07-05
+D04-07-06,Demo beneficiary D04-07-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-08-19,350,Female,Pregnant,3,,360,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D04-07-06
+D04-07-07,Demo beneficiary D04-07-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-08-22,332,Female,Early lactation,,2,360,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D04-07-07
+D04-07-08,Demo beneficiary D04-07-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-08-25,410,Female,Not pregnant / not early lactation,,,360,No,12.9,g/dL,Capillary blood Hb,yes,Fictional test D04-07-08
+D04-07-09,Demo beneficiary D04-07-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-08-28,480,Male,Not applicable,,,360,No,,g/L,Venous laboratory Hb,yes,Fictional test D04-07-09
+D04-08-00,Demo beneficiary D04-08-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-09-01,16,Female,Not pregnant / not early lactation,,,360,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D04-08-00
+D04-08-01,Demo beneficiary D04-08-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-09-04,39,Male,Not applicable,,,360,No,63,g/L,Capillary blood Hb,yes,Fictional test D04-08-01
+D04-08-02,Demo beneficiary D04-08-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-09-07,91,Female,Not pregnant / not early lactation,,,360,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D04-08-02
+D04-08-03,Demo beneficiary D04-08-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-09-10,158,Male,Not applicable,,,360,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D04-08-03
+D04-08-04,Demo beneficiary D04-08-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-09-13,246,Female,Pregnant,1,,360,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D04-08-04
+D04-08-05,Demo beneficiary D04-08-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-09-16,315,Female,Pregnant,2,,360,No,100,g/L,Capillary blood Hb,yes,Fictional test D04-08-05
+D04-08-06,Demo beneficiary D04-08-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-09-19,350,Female,Pregnant,3,,360,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D04-08-06
+D04-08-07,Demo beneficiary D04-08-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-09-22,332,Female,Early lactation,,2,360,No,8.6,g/dL,Capillary blood Hb,yes,Fictional test D04-08-07
+D04-08-08,Demo beneficiary D04-08-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-09-25,410,Female,Not pregnant / not early lactation,,,360,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D04-08-08
+D04-08-08,Demo beneficiary D04-08-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-10-26,411,Female,Not pregnant / not early lactation,,,360,No,13.0,g/dL,Capillary blood Hb,yes,Fictional repeat D04-08-08
+D04-08-09,Demo beneficiary D04-08-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-09-28,480,Male,Not applicable,,,360,No,141,g/L,Venous laboratory Hb,yes,Fictional test D04-08-09
+D04-09-00,Demo beneficiary D04-09-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-10-01,16,Female,Not pregnant / not early lactation,,,360,No,12.3,g/dL,Venous laboratory Hb,yes,Fictional test D04-09-00
+D04-09-01,Demo beneficiary D04-09-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-10-04,39,Male,Not applicable,,,360,No,69,g/L,Capillary blood Hb,yes,Fictional test D04-09-01
+D04-09-02,Demo beneficiary D04-09-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-10-07,91,Female,Not pregnant / not early lactation,,,360,No,10.8,g/dL,Capillary blood Hb,yes,Fictional test D04-09-02
+D04-09-03,Demo beneficiary D04-09-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-10-10,158,Male,Not applicable,,,360,No,11.7,g/dL,Venous laboratory Hb,no,Fictional test D04-09-03
+D04-09-04,Demo beneficiary D04-09-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-10-13,246,Female,Pregnant,1,,360,No,10.9,g/dL,Capillary blood Hb,yes,Fictional test D04-09-04
+D04-09-05,Demo beneficiary D04-09-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-10-16,315,Female,Pregnant,2,,360,No,98,g/L,Capillary blood Hb,yes,Fictional test D04-09-05
+D04-09-06,Demo beneficiary D04-09-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-10-19,350,Female,Pregnant,3,,360,No,12.1,g/dL,Venous laboratory Hb,yes,Fictional test D04-09-06
+D04-09-07,Demo beneficiary D04-09-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-10-22,332,Female,Early lactation,,2,360,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D04-09-07
+D04-09-08,Demo beneficiary D04-09-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-10-25,410,Female,Not pregnant / not early lactation,,,360,No,12.7,g/dL,Capillary blood Hb,yes,Fictional test D04-09-08
+D04-09-08,Demo beneficiary D04-09-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-11-25,411,Female,Not pregnant / not early lactation,,,360,No,13.0,g/dL,Capillary blood Hb,yes,Fictional repeat D04-09-08
+D04-09-09,Demo beneficiary D04-09-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-10-28,480,Male,Not applicable,,,360,No,138,g/L,Venous laboratory Hb,yes,Fictional test D04-09-09
+D04-10-00,Demo beneficiary D04-10-00,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-11-01,16,Female,Not pregnant / not early lactation,,,360,No,12.0,g/dL,Venous laboratory Hb,yes,Fictional test D04-10-00
+D04-10-01,Demo beneficiary D04-10-01,"Rajasthan, Demo village RJ-01",D04-HOME-00,2026-11-04,39,Male,Not applicable,,,360,No,69,g/L,Capillary blood Hb,yes,Fictional test D04-10-01
+D04-10-02,Demo beneficiary D04-10-02,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-11-07,91,Female,Not pregnant / not early lactation,,,360,No,11.1,g/dL,Capillary blood Hb,yes,Fictional test D04-10-02
+D04-10-03,Demo beneficiary D04-10-03,"Rajasthan, Demo village RJ-01",D04-HOME-01,2026-11-10,158,Male,Not applicable,,,360,No,12.1,g/dL,Venous laboratory Hb,no,Fictional test D04-10-03
+D04-10-04,Demo beneficiary D04-10-04,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-11-30,246,Female,Pregnant,1,,360,No,10.5,g/dL,Capillary blood Hb,yes,Fictional test D04-10-04
+D04-10-05,Demo beneficiary D04-10-05,"Rajasthan, Demo village RJ-01",D04-HOME-02,2026-11-30,315,Female,Pregnant,2,,360,No,100,g/L,Capillary blood Hb,yes,Fictional test D04-10-05
+D04-10-06,Demo beneficiary D04-10-06,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-11-30,350,Female,Pregnant,3,,360,No,12.5,g/dL,Venous laboratory Hb,yes,Fictional test D04-10-06
+D04-10-07,Demo beneficiary D04-10-07,"Rajasthan, Demo village RJ-01",D04-HOME-03,2026-11-30,332,Female,Early lactation,,2,360,No,8.7,g/dL,Capillary blood Hb,yes,Fictional test D04-10-07
+D04-10-08,Demo beneficiary D04-10-08,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-11-30,410,Female,Not pregnant / not early lactation,,,360,No,13.1,g/dL,Capillary blood Hb,yes,Fictional test D04-10-08
+D04-10-09,Demo beneficiary D04-10-09,"Rajasthan, Demo village RJ-01",D04-HOME-04,2026-11-30,480,Male,Not applicable,,,360,No,,g/L,Venous laboratory Hb,yes,Fictional test D04-10-09

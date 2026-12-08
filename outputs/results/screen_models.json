@@ -1,0 +1,104 @@
+{
+  "meta": "Bundles the Screen page reads: one per site. Retrained by scripts.train_robust: real photos + camera-shifted synthetic copies and same-class interpolations, exposure normalisation, threshold = best balance of sensitivity and specificity with sensitivity >= 0.75. Previous bundles: outputs/models/previous/.",
+  "sites": {
+    "eye": {
+      "n": 220,
+      "n_anaemic": 93,
+      "threshold": 0.33893874156292136,
+      "members": [
+        "hist_gb",
+        "extra_trees",
+        "random_forest",
+        "logreg"
+      ],
+      "label_source": "Hb, WHO < 11 g/dL",
+      "trained_on": "220 real photos (cp_anemic) + 780 synthetic patients + camera-shifted copies (4520 training rows)",
+      "hb_mae": 1.5798372718892835,
+      "oof_roc_auc": 0.7048514097028195,
+      "unfamiliar_threshold": 2.4242645857428724,
+      "n_synthetic_patients": 780,
+      "n_synthetic": 4300,
+      "exposure_normalise": true,
+      "camera_shifted": {
+        "roc_auc": 0.7143576139004131,
+        "sensitivity": 0.8207885304659498,
+        "specificity": 0.5013123359580053,
+        "balanced_accuracy": 0.6610504332119775,
+        "healthy_flagged_anaemic": 0.4986876640419947
+      },
+      "old_model_camera_shifted": {
+        "roc_auc": 0.6229879867167143,
+        "sensitivity": 0.7759856630824373,
+        "specificity": 0.3937007874015748,
+        "balanced_accuracy": 0.584843225242006,
+        "healthy_flagged_anaemic": 0.6062992125984252
+      }
+    },
+    "palm": {
+      "n": 522,
+      "n_anaemic": 301,
+      "threshold": 0.5084584559525029,
+      "members": [
+        "hist_gb",
+        "extra_trees",
+        "random_forest",
+        "logreg"
+      ],
+      "label_source": "folder labels (file names), no Hb",
+      "trained_on": "522 real photos (ghana_palm) + 478 synthetic patients + camera-shifted copies (9352 training rows)",
+      "hb_mae": null,
+      "oof_roc_auc": 0.8181777183145174,
+      "unfamiliar_threshold": 1.7206235985974736,
+      "n_synthetic_patients": 478,
+      "n_synthetic": 8830,
+      "exposure_normalise": true,
+      "camera_shifted": {
+        "roc_auc": 0.7371690477025634,
+        "sensitivity": 0.7414174972314507,
+        "specificity": 0.5859728506787331,
+        "balanced_accuracy": 0.6636951739550918,
+        "healthy_flagged_anaemic": 0.41402714932126694
+      },
+      "old_model_camera_shifted": {
+        "roc_auc": 0.6439261452941343,
+        "sensitivity": 0.8028792912513842,
+        "specificity": 0.3574660633484163,
+        "balanced_accuracy": 0.5801726772999003,
+        "healthy_flagged_anaemic": 0.6425339366515836
+      }
+    },
+    "nail": {
+      "n": 530,
+      "n_anaemic": 310,
+      "threshold": 0.516932697487945,
+      "members": [
+        "hist_gb",
+        "extra_trees",
+        "random_forest",
+        "logreg"
+      ],
+      "label_source": "folder labels (file names), no Hb",
+      "trained_on": "530 real photos (ghana_nail) + 470 synthetic patients + camera-shifted copies (9480 training rows)",
+      "hb_mae": null,
+      "oof_roc_auc": 0.7122434017595308,
+      "unfamiliar_threshold": 1.7936647954008793,
+      "n_synthetic_patients": 470,
+      "n_synthetic": 8950,
+      "exposure_normalise": true,
+      "camera_shifted": {
+        "roc_auc": 0.6832144020853698,
+        "sensitivity": 0.7553763440860215,
+        "specificity": 0.48863636363636365,
+        "balanced_accuracy": 0.6220063538611926,
+        "healthy_flagged_anaemic": 0.5113636363636364
+      },
+      "old_model_camera_shifted": {
+        "roc_auc": 0.6182241772564354,
+        "sensitivity": 0.8032258064516129,
+        "specificity": 0.3409090909090909,
+        "balanced_accuracy": 0.5720674486803519,
+        "healthy_flagged_anaemic": 0.6590909090909092
+      }
+    }
+  }
+}

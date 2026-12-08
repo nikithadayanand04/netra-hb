@@ -1,0 +1,20 @@
+# Website dependencies. Keep the versions aligned with the bundled model files.
+streamlit==1.65.0
+streamlit-image-coordinates==0.4.1
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+scikit-learn==1.9.1
+scikit-image==0.26.0
+imbalanced-learn==0.14.2
+opencv-python==5.0.0.93
+pillow==12.3.0
+joblib==1.6.0
+plotly==7.1.0
+networkx==3.6.1
+openpyxl==3.1.5
+pypdf==6.13.3
+reportlab==4.5.1
+
+# optional: QR code on the photo result card (app/result_card.py works without it)
+segno

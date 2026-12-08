@@ -1,0 +1,20 @@
+{
+  "profiles": {
+    "amb-2026": {"label": "India AMB Abhiyaan 2026 / WHO 2024", "source": "https://www.nhm.gov.in/New-Update-2025-26/Nutrition/AMB-guidelines/AMB-Abhiyaan-Guidelines.pdf#page=55", "reference": "Chapter 4.1, printed pages 33–34; lactation Table 2, printed pages 42–43; WHO 2024 Tables 4–5 for adjustments", "lactation": true},
+    "who-2024": {"label": "WHO 2024", "source": "https://www.who.int/publications/i/item/9789240088542", "reference": "Tables 2–5; early lactation is handled separately only in the AMB profile", "lactation": false}
+  },
+  "thresholds_gl": {
+    "Child 6–23 months": [105, 95, 70],
+    "Child 24–59 months": [110, 100, 70],
+    "Child 5–11 years": [115, 110, 80],
+    "Adolescent 12–14 years": [120, 110, 80],
+    "Non-pregnant female 15–65 years": [120, 110, 80],
+    "Male 15–65 years": [130, 110, 80],
+    "Pregnancy, trimester 1": [110, 100, 70],
+    "Pregnancy, trimester 2": [105, 95, 70],
+    "Pregnancy, trimester 3": [110, 100, 70],
+    "Early lactation 0–6 months": [120, 110, 80]
+  },
+  "altitude_bins_gl": [0, 4, 8, 11, 14, 18, 21, 25, 29, 33],
+  "smoking_gl": {"No": 0, "1–9 cigarettes/day": 3, "10–19 cigarettes/day": 5, "20+ cigarettes/day": 6, "Smoker, quantity unknown": 3}
+}

@@ -1,0 +1,83 @@
+{
+  "note": "Six demo patients for the Screen page (app/samples/): per site one Refer and one Normal, each correctly classified\nboth out-of-fold and by the saved bundle through the app's own photo pipeline, passing the quality gate, with at\nleast 2 of its 3 reasons pointing the way of its label.\nThey come from the training sets, so they show the flow; they are not test results.\nRetrained with scripts.train_robust: oof_p is the new eye model's out-of-fold probability; for palm and nail (no row mapping) it is the app probability.",
+  "samples": [
+    {
+      "id": "eye_refer",
+      "site": "eye",
+      "file": "eye_refer.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": false,
+      "label": 1,
+      "hb": 10.0,
+      "label_source": "Hb, WHO < 11 g/dL",
+      "source_id": "Image_545",
+      "oof_p": 0.809602448582641,
+      "app_p": 0.8207352824704708
+    },
+    {
+      "id": "palm_normal",
+      "site": "palm",
+      "file": "palm_normal.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": true,
+      "label": 0,
+      "hb": null,
+      "label_source": "folder labels (file names), no Hb",
+      "source_id": "palm:Non-AnemicP-133",
+      "oof_p": 0.1258214350239719,
+      "app_p": 0.1258214350239719
+    },
+    {
+      "id": "nail_refer",
+      "site": "nail",
+      "file": "nail_refer.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": false,
+      "label": 1,
+      "hb": null,
+      "label_source": "folder labels (file names), no Hb",
+      "source_id": "nail:Anemic-FN-241",
+      "oof_p": 0.8011301507608164,
+      "app_p": 0.8011301507608164
+    },
+    {
+      "id": "eye_normal",
+      "site": "eye",
+      "file": "eye_normal.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": false,
+      "label": 0,
+      "hb": 12.1,
+      "label_source": "Hb, WHO < 11 g/dL",
+      "source_id": "Image_456",
+      "oof_p": 0.2375886737308795,
+      "app_p": 0.20390662802962758
+    },
+    {
+      "id": "palm_refer",
+      "site": "palm",
+      "file": "palm_refer.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": true,
+      "label": 1,
+      "hb": null,
+      "label_source": "folder labels (file names), no Hb",
+      "source_id": "palm:AnemicP-263",
+      "oof_p": 0.8627728813021591,
+      "app_p": 0.8627728813021591
+    },
+    {
+      "id": "nail_normal",
+      "site": "nail",
+      "file": "nail_normal.png",
+      "age_band": "age_6_59m",
+      "whole_image_is_tissue": false,
+      "label": 0,
+      "hb": null,
+      "label_source": "folder labels (file names), no Hb",
+      "source_id": "nail:Non-Anrmic-FN-084",
+      "oof_p": 0.20045788097302883,
+      "app_p": 0.20045788097302883
+    }
+  ]
+}
