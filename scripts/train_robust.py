@@ -67,6 +67,9 @@ def load_site(site: str) -> pd.DataFrame:
         df["cv_group"] = df.get("cv_group", pd.Series(index=df.index, dtype=object))
         df["cv_group"] = df["cv_group"].fillna(pd.Series(df.index.astype(str), index=df.index))
     df["cv_group"] = df["source"] + ":" + df["cv_group"].astype(str)
+    if "shared_group" in df:   # same child / same image as a row of another dataset: one group across datasets
+        shared = df["shared_group"].fillna("").astype(str)
+        df["cv_group"] = np.where(shared != "", shared, df["cv_group"])
     df["label"] = df["label"].astype(int)
     if "hb" not in df:
         df["hb"] = np.nan
@@ -81,6 +84,9 @@ def image_level_aug(site: str) -> pd.DataFrame | None:
     for f in files:
         d = pd.read_csv(f)
         d["cv_group"] = f.stem.removeprefix("aug_").removesuffix(f"_{site}") + ":" + d["cv_group"].astype(str)
+        if "shared_group" in d:
+            shared = d["shared_group"].fillna("").astype(str)
+            d["cv_group"] = np.where(shared != "", shared, d["cv_group"])
         out.append(d)
     return pd.concat(out, ignore_index=True)
 
@@ -210,6 +216,13 @@ def run_site(site: str, args) -> dict:
         variants[name] = {"threshold": thr, "train_rows_per_fold": n_train, "calibrator": tmp.calibrator_,
                           "oof_p_clean": p_clean, "oof_raw": cal_raw, "oof_y_all": cal_y,
                           "clean": rates(y, p_clean, thr), "camera_shifted": rates(np.repeat(y, m_test), p_shift, thr)}
+        if df["source"].nunique() > 1:   # each dataset scored on its own, so results stay comparable over time
+            src = df["source"].to_numpy()
+            variants[name]["by_source"] = {
+                s_: {"n": int((src == s_).sum()), "clean": rates(y[src == s_], p_clean[src == s_], thr),
+                     "camera_shifted": rates(np.repeat(y[src == s_], m_test),
+                                             p_shift.reshape(len(y), m_test)[src == s_].ravel(), thr)}
+                for s_ in np.unique(src)}
         print(f"[{site}] {name}: clean AUC {variants[name]['clean']['roc_auc']:.3f}, camera-shifted AUC "
               f"{variants[name]['camera_shifted']['roc_auc']:.3f} ({time.time() - t0:.0f}s)", flush=True)
 
@@ -225,7 +238,9 @@ def run_site(site: str, args) -> dict:
 
     bundle = {"model": model, "threshold": v["threshold"], "oof_p": v["oof_p_clean"], "oof_y": y,
               "members": model.members_, "exposure_normalise": choice == "robust_normalised",
-              "label_source": "Hb, WHO < 11 g/dL" if site == "eye" else "folder labels (file names), no Hb",
+              "label_source": ("Hb, WHO < 11 g/dL" if site == "eye" else "folder labels (file names), no Hb")
+                              + ("" if df["source"].nunique() == 1 else
+                                 "; added datasets: folder labels (file names), no Hb"),
               "trained_on": f"{len(df)} real photos ({', '.join(df['source'].unique())}) + "
                             f"{0 if synth is None else len(synth)} synthetic patients + camera-shifted copies "
                             f"({len(yy)} training rows)",
@@ -245,7 +260,7 @@ def run_site(site: str, args) -> dict:
     summary = {"chosen": choice, "n_real": len(df), "n_synthetic_patients": bundle["n_synthetic_patients"],
                "n_training_rows_final": int(len(yy)), "generator": GENERATOR, "n_synthetic_final": bundle["n_synthetic"],
                "sources": df["source"].value_counts().to_dict(),
-               **{k: {kk: vv for kk, vv in val.items() if kk in ("threshold", "clean", "camera_shifted")}
+               **{k: {kk: vv for kk, vv in val.items() if kk in ("threshold", "clean", "camera_shifted", "by_source")}
                   for k, val in variants.items()}}
     return {"bundle": bundle, "summary": summary}
 

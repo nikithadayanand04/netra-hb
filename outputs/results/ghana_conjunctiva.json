@@ -1,0 +1,24 @@
+{
+  "source": "Mendeley Data, DOI 10.17632/nt7r8hv2pz.1, CC BY 4.0",
+  "images_in_download": 4262,
+  "originals": 517,
+  "copies": 3745,
+  "originals_kept": 515,
+  "copies_kept": 3729,
+  "anaemic_originals": 293,
+  "normal_originals": 222,
+  "originals_same_image_as_cp_anemic": 235,
+  "copies_without_original": 15,
+  "dropped": {
+    "duplicate_conflicting_label": 18
+  },
+  "cv_groups": 462,
+  "cp_match_threshold_z": 0.1,
+  "cp_distance_quantiles": {
+    "0.05": 3.7008996933465757e-16,
+    "0.25": 5.928964296528132e-16,
+    "0.5": 0.15708027278695225,
+    "0.75": 0.3222698786631258,
+    "0.95": 0.6256754895181875
+  }
+}

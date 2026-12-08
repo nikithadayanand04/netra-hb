@@ -39,7 +39,7 @@ Features are colour statistics of the masked tissue (median and percentiles of R
 | Eye (in use) | CP-AnemiC: conjunctiva images of children 6-59 months, Ghana | Lab Hb, WHO cut-off < 11 g/dL | Mendeley Data, DOI [10.17632/m53vz6b7fx.1](https://doi.org/10.17632/m53vz6b7fx.1) |
 | Nail (in use) | *Detection of Anemia using Colour of the Fingernails Image Datasets from Ghana* | Folder (file-name) labels, no Hb | [data.mendeley.com/datasets/2xx4j3kjg2](https://data.mendeley.com/datasets/2xx4j3kjg2) |
 | Palm (in use) | *Anemia Detection using Palpable Palm Image Datasets from Ghana* (same group) | Folder labels, no Hb | Search the title on [Mendeley Data](https://data.mendeley.com) |
-| Eye, secondary only | *Application of Machine Learning in Detecting Iron Deficiency Anemia Using Conjunctiva image Dataset from Ghana* (same group) | Folder labels | Search the title on Mendeley Data |
+| Eye (added to the eye model, Dec 2026; see docs/data_expansion_update.md) | *Application of Machine Learning in Detecting Iron Deficiency Anemia Using Conjunctiva image Dataset from Ghana* (same group) | Folder labels | Search the title on Mendeley Data |
 | Planned primary (access pending) | Non-Invasive Anemia Screening Using Conjunctiva, Palm and Nail-Bed Images (Indian adults, Faridabad) | Lab Hb | IEEE DataPort, DOI [10.21227/n7km-nr64](https://doi.org/10.21227/n7km-nr64) |
 | Planned external test (access pending) | Eyes-defy-anemia (India + Italy) | Lab Hb | [IEEE DataPort](https://ieee-dataport.org/documents/eyes-defy-anemia) |
 

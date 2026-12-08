@@ -2,63 +2,136 @@
   "meta": "Retrain the three Screen models (eye, palm, nail) so phone-camera photos of healthy people stop coming out Refer.\n\n    python -m scripts.train_robust            # full run (~5-10 min), writes outputs/models/screen_*.joblib\n    python -m scripts.train_robust --quick    # smaller synthetic set, for a fast check\n\nData, per site:\n  real rows    CP-AnemiC eyelids (220, Hb labels), Ghana palms (522) and nails (530), plus every external dataset\n               that scripts.ingest_external has turned into outputs/external/features_<dataset>_<site>.csv\n  synthetic    for every real row: K_TRAIN camera-shifted copies (netra.camera_aug: exposure, white balance, tone,\n               saturation, noise) and SMOTE-style same-class interpolations; image-level copies from\n               outputs/external/aug_*.csv when ingest had the raw images\n\nHonest evaluation: 5-fold grouped cross-validation. Synthetic rows are generated from the training fold only and are\nnever scored; every score is on real held-out rows, both as they are (\"clean\") and as a different phone would see\nthem (\"camera-shifted\", independent random cameras). The old model's recipe is scored the same way for comparison.\n",
   "eye": {
     "chosen": "robust_normalised",
-    "n_real": 220,
-    "n_synthetic_patients": 2780,
-    "n_training_rows_final": 6520,
+    "n_real": 735,
+    "n_synthetic_patients": 2265,
+    "n_training_rows_final": 18474,
     "generator": "smote",
-    "n_synthetic_final": 6300,
+    "n_synthetic_final": 17739,
     "sources": {
+      "ghana_conjunctiva": 515,
       "cp_anemic": 220
     },
     "old_model": {
-      "threshold": 0.41630615679283395,
+      "threshold": 0.4704708670255681,
       "clean": {
-        "roc_auc": 0.7236474472948945,
-        "sensitivity": 0.8064516129032258,
-        "specificity": 0.5984251968503937,
-        "balanced_accuracy": 0.7024384048768098,
-        "healthy_flagged_anaemic": 0.40157480314960625
+        "roc_auc": 0.7962646792464035,
+        "sensitivity": 0.8005181347150259,
+        "specificity": 0.6504297994269341,
+        "balanced_accuracy": 0.72547396707098,
+        "healthy_flagged_anaemic": 0.34957020057306587
       },
       "camera_shifted": {
-        "roc_auc": 0.6228304123274913,
-        "sensitivity": 0.7777777777777778,
-        "specificity": 0.39238845144356954,
-        "balanced_accuracy": 0.5850831146106736,
-        "healthy_flagged_anaemic": 0.6076115485564304
+        "roc_auc": 0.6371093988416614,
+        "sensitivity": 0.7711571675302246,
+        "specificity": 0.40066857688634194,
+        "balanced_accuracy": 0.5859128722082833,
+        "healthy_flagged_anaemic": 0.5993314231136581
       }
     },
     "robust": {
-      "threshold": 0.37077172950400555,
+      "threshold": 0.46398470362967414,
       "clean": {
-        "roc_auc": 0.7594615189230379,
-        "sensitivity": 0.7311827956989247,
-        "specificity": 0.6929133858267716,
-        "balanced_accuracy": 0.7120480907628481,
-        "healthy_flagged_anaemic": 0.30708661417322836
+        "roc_auc": 0.8406661519960806,
+        "sensitivity": 0.8134715025906736,
+        "specificity": 0.7220630372492837,
+        "balanced_accuracy": 0.7677672699199787,
+        "healthy_flagged_anaemic": 0.27793696275071633
       },
       "camera_shifted": {
-        "roc_auc": 0.6879203943593073,
-        "sensitivity": 0.7562724014336918,
-        "specificity": 0.5118110236220472,
-        "balanced_accuracy": 0.6340417125278694,
-        "healthy_flagged_anaemic": 0.4881889763779528
+        "roc_auc": 0.7191810056861202,
+        "sensitivity": 0.7677029360967185,
+        "specificity": 0.5343839541547278,
+        "balanced_accuracy": 0.6510434451257232,
+        "healthy_flagged_anaemic": 0.46561604584527216
+      },
+      "by_source": {
+        "cp_anemic": {
+          "n": 220,
+          "clean": {
+            "roc_auc": 0.8135636271272543,
+            "sensitivity": 0.7419354838709677,
+            "specificity": 0.7165354330708661,
+            "balanced_accuracy": 0.7292354584709169,
+            "healthy_flagged_anaemic": 0.2834645669291339
+          },
+          "camera_shifted": {
+            "roc_auc": 0.7102841983461745,
+            "sensitivity": 0.7670250896057348,
+            "specificity": 0.5433070866141733,
+            "balanced_accuracy": 0.655166088109954,
+            "healthy_flagged_anaemic": 0.45669291338582674
+          }
+        },
+        "ghana_conjunctiva": {
+          "n": 515,
+          "clean": {
+            "roc_auc": 0.8490760384958337,
+            "sensitivity": 0.8361774744027304,
+            "specificity": 0.7252252252252253,
+            "balanced_accuracy": 0.7807013498139779,
+            "healthy_flagged_anaemic": 0.27477477477477474
+          },
+          "camera_shifted": {
+            "roc_auc": 0.7214471297235803,
+            "sensitivity": 0.7679180887372014,
+            "specificity": 0.5292792792792793,
+            "balanced_accuracy": 0.6485986840082403,
+            "healthy_flagged_anaemic": 0.4707207207207207
+          }
+        }
       }
     },
     "robust_normalised": {
-      "threshold": 0.3655237717231222,
+      "threshold": 0.49188851772489056,
       "clean": {
-        "roc_auc": 0.7156887647108627,
-        "sensitivity": 0.7311827956989247,
-        "specificity": 0.6299212598425197,
-        "balanced_accuracy": 0.6805520277707222,
-        "healthy_flagged_anaemic": 0.3700787401574803
+        "roc_auc": 0.7875053817717534,
+        "sensitivity": 0.7124352331606217,
+        "specificity": 0.7249283667621776,
+        "balanced_accuracy": 0.7186817999613997,
+        "healthy_flagged_anaemic": 0.27507163323782235
       },
       "camera_shifted": {
-        "roc_auc": 0.7238732255242288,
-        "sensitivity": 0.7795698924731183,
-        "specificity": 0.5603674540682415,
-        "balanced_accuracy": 0.6699686732706799,
-        "healthy_flagged_anaemic": 0.4396325459317585
+        "roc_auc": 0.779204050391529,
+        "sensitivity": 0.7573402417962003,
+        "specificity": 0.6513849092645654,
+        "balanced_accuracy": 0.7043625755303828,
+        "healthy_flagged_anaemic": 0.3486150907354346
+      },
+      "by_source": {
+        "cp_anemic": {
+          "n": 220,
+          "clean": {
+            "roc_auc": 0.7599695199390398,
+            "sensitivity": 0.6666666666666666,
+            "specificity": 0.7007874015748031,
+            "balanced_accuracy": 0.6837270341207349,
+            "healthy_flagged_anaemic": 0.2992125984251969
+          },
+          "camera_shifted": {
+            "roc_auc": 0.762076783412826,
+            "sensitivity": 0.7096774193548387,
+            "specificity": 0.6535433070866141,
+            "balanced_accuracy": 0.6816103632207264,
+            "healthy_flagged_anaemic": 0.3464566929133859
+          }
+        },
+        "ghana_conjunctiva": {
+          "n": 515,
+          "clean": {
+            "roc_auc": 0.799157519294038,
+            "sensitivity": 0.726962457337884,
+            "specificity": 0.7387387387387387,
+            "balanced_accuracy": 0.7328505980383113,
+            "healthy_flagged_anaemic": 0.26126126126126126
+          },
+          "camera_shifted": {
+            "roc_auc": 0.7833311126826484,
+            "sensitivity": 0.7724687144482366,
+            "specificity": 0.6501501501501501,
+            "balanced_accuracy": 0.7113094322991933,
+            "healthy_flagged_anaemic": 0.3498498498498499
+          }
+        }
       }
     }
   },

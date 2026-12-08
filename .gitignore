@@ -5,6 +5,10 @@ outputs/*
 outputs/results/oof_*.csv
 !outputs/results/oof_tuned.csv
 !outputs/features_cp_anemic.csv
+!outputs/external/
+outputs/external/*
+!outputs/external/features_ghana_conjunctiva_eye.csv
+!outputs/external/aug_ghana_conjunctiva_eye.csv
 .venv/
 __pycache__/
 *.pyc

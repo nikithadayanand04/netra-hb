@@ -45,3 +45,33 @@ Full numbers: `outputs/results/robust_models.json`. The mixed-generator run is i
 
 ## Note
 The new bundles are larger (about 15–30 MB each, previously 5–12 MB) because SVM and KNN store training rows.
+
+# Added: Ghana conjunctiva dataset for the eye model (December 2026)
+
+**Source:** *Application of Machine Learning in Detecting Iron Deficiency Anemia Using Conjunctiva image Dataset from Ghana*, Mendeley Data, DOI [10.17632/nt7r8hv2pz.1](https://doi.org/10.17632/nt7r8hv2pz.1), licence CC BY 4.0. Children under 6. Labels come from the dataset's file names (Anemic / Non-anemic); the images have no Hb value.
+
+**Script:** `python -m scripts.add_ghana_eye "<unzipped folder>"`, then `python -m scripts.train_robust --sites eye`.
+
+## What went in
+| | Count |
+|---|---|
+| Images in the download | 4,262 |
+| Original photos used as real rows | 515 (293 anaemic, 222 not) |
+| ... of which the same image as a CP-AnemiC photo | 235 (Ghana label agrees with the CP-AnemiC Hb label for 97.8%) |
+| ... genuinely new photos | 280 |
+| The dataset's own rotated or copied versions, used as training-only rows | 3,729 |
+| Dropped: re-crops of one child that carry both labels | 18 |
+
+**Grouping.** No photo was removed for being a duplicate. Every copy is put in the same cross-validation group as its original, and every photo matching a CP-AnemiC image (standardised colour-feature distance below 0.10) shares that image's group. Copies of one child are therefore never in the training fold and the test fold together, so the scores below are not inflated by duplicates.
+
+## Result (eye; CP-AnemiC photos scored, mean of 3 random fold splits)
+| | Clean AUC | Camera-shifted AUC | Camera-shifted balanced accuracy | Healthy flagged anaemic |
+|---|---|---|---|---|
+| Without Ghana | 0.712 | 0.732 | 0.656 | 45% |
+| **With Ghana** | **0.757** | **0.749** | **0.671** | **38%** |
+
+The improvement appeared in all three splits (`outputs/results/eye_ghana_repeats.json`). The saved model (seed 42) scores 0.760 clean and 0.762 camera-shifted on CP-AnemiC, and 0.799 / 0.783 on the Ghana originals (`outputs/results/robust_models.json`, `by_source`).
+
+**Eye model training data now:** 735 real rows (220 CP-AnemiC + 515 Ghana originals; 455 distinct photos once the 280 new Ghana photos are added to CP-AnemiC), 3,729 dataset copies, 2,265 synthetic patients and camera-simulated copies, for 18,474 training rows in all. The eye bundle is now about 39 MB.
+
+**Caveats.** The Ghana labels are folder labels rather than measured Hb. The Ghana set comes from the same research group as the palm and nail sets.
