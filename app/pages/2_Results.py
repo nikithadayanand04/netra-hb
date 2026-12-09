@@ -12,6 +12,35 @@ ui.setup_page("nav_results", "pages/2_Results.py")
 t = ui.t
 ui.page_title(t("res_title"), t("res_lede"))
 
+# ---------------------------------------------------------------- models used on the Screen page
+robust = ui.read_result("robust_models.json")
+if robust is not None:
+    ui.section("Models used on the Screen page",
+               "One calibrated soft-vote ensemble per body site (gradient boosting, extra trees, random forest, "
+               "logistic regression, SVM, KNN), scored with 5-fold patient-grouped cross-validation on real photos "
+               "the model did not see.")
+    site_rows = []
+    for site, label in (("eye", "Eyelid"), ("palm", "Palm"), ("nail", "Nail")):
+        if site not in robust:
+            continue
+        e, r = robust[site], robust[site]["robust"]
+        c = r["clean"]
+        site_rows.append(
+            f'<tr><th scope="row">{label}</th><td><span class="nh-num">{e["n_real"]:,}</span></td>'
+            + "".join(f'<td><span class="nh-num">{c[m]:.2f}</span></td>' for m in ("sensitivity", "specificity", "roc_auc"))
+            + f'<td><span class="nh-num">{r["camera_shifted"]["roc_auc"]:.2f}</span></td></tr>')
+    st.html('<div class="nh-table-wrap"><table class="nh-table"><thead><tr><th scope="col">Site</th>'
+            '<th scope="col">Photos</th><th scope="col">Sensitivity</th>'
+            '<th scope="col">Specificity</th><th scope="col">ROC-AUC</th><th scope="col">ROC-AUC, other phone</th>'
+            f'</tr></thead><tbody>{"".join(site_rows)}</tbody></table></div>'
+            '<p class="nh-note">"Other phone" scores the same held-out photos after a simulated change of camera '
+            '(exposure, white balance, tone, noise). '
+            'On 26 Indian children (ImageHB) the models scored near chance, so they are not yet validated for Indian '
+            'patients.</p>')
+    ui.spacer()
+    ui.section("Original eye-model study", "The classifier comparison that chose the first eye model: 220 children "
+               "with lab Hb (CP-AnemiC), 5 x 5 repeated grouped cross-validation.")
+
 NAMES = {"soft_vote_top3": "Soft vote of top 3 (final)", "random_forest": "Random forest", "adaboost": "AdaBoost",
          "gradient_boosting": "Gradient boosting", "bagging": "Bagging", "knn": "KNN", "logreg": "Logistic regression",
          "gaussian_nb": "Naive Bayes", "decision_tree": "Decision tree"}

@@ -17,24 +17,24 @@ gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#1B2340"
-backgroundColor = "#F3F5F7"
-secondaryBackgroundColor = "#E6EAEF"
-textColor = "#1B2340"
-linkColor = "#1B2340"
-borderColor = "#D3D8E0"
-redColor = "#B3123A"
-greenColor = "#1F7A6D"
-grayColor = "#5B6475"
+primaryColor = "#8E1B24"
+backgroundColor = "#F8EEEB"
+secondaryBackgroundColor = "#F2E2DE"
+textColor = "#2B1517"
+linkColor = "#2B1517"
+borderColor = "#EBD9D4"
+redColor = "#A8323A"
+greenColor = "#2F6B4F"
+grayColor = "#6E5A57"
 font = "Atkinson Hyperlegible"
-headingFont = "Bricolage Grotesque"
+headingFont = "Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif"
 codeFont = "Atkinson Hyperlegible"
-headingFontWeights = [700, 650, 600, 600, 600, 600]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
 baseFontSize = 16
-baseRadius = "12px"
-buttonRadius = "12px"
+baseRadius = "14px"
+buttonRadius = "999px"
 showWidgetBorder = true
-chartCategoricalColors = ["#B3123A", "#1F7A6D", "#5B6475"]
+chartCategoricalColors = ["#A8323A", "#2F6B4F", "#6E5A57"]
 
 [[theme.fontFaces]]
 family = "Atkinson Hyperlegible"
@@ -52,4 +52,4 @@ url = "app/static/fonts/BricolageGrotesque-VF.ttf"
 weight = "200 800"
 
 [theme.sidebar]
-backgroundColor = "#E9EDF1"
+backgroundColor = "#F2E2DE"

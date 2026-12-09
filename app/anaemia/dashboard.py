@@ -31,7 +31,7 @@ def _tally_cards(values):
 
 def today(view):
     as_of = _day(view)
-    st.caption(f"{'Synthetic classroom activity' if view.demo else 'Today in India'} · {as_of.strftime('%d %B %Y')}")
+    st.caption(f"{'Demo activity' if view.demo else 'Today in India'} · {as_of.strftime('%d %B %Y')}")
     tally, _ = view.store.daily(as_of)
     _tally_cards(tally)
     for col, page in zip(st.columns(3), ("visits", "screen", "care")):
@@ -51,12 +51,12 @@ def today(view):
     if all_rows:
         _trends(pd.DataFrame(all_rows), "Monthly", "dashboard")
         insights.show_care_funnel(pd.DataFrame(all_rows), key="today")
-        st.caption(f'Latest screening date: {view.store.latest()} · scope: {"8 synthetic rural collections" if view.demo else "your signed-in account"}')
+        st.caption(f'Latest screening date: {view.store.latest()} · scope: {"demo records" if view.demo else "your signed-in account"}')
         activity = view.store.rows(limit=8)
         st.subheader("Recent screening activity")
         table(activity, ("event_day", "classification", "area", "status", "referral_status", "follow_status"))
         if view.demo:
-            st.caption("Demo households and measurements are fictional examples. The dashboard describes the sample only.")
+            st.caption("Demo households are examples for practice.")
     else:
         st.info("Start by registering a beneficiary or recording a house visit.")
 
@@ -76,7 +76,7 @@ def daily(view):
     st.subheader("Households visited")
     if not len(table(homes, ("area", "household", "outcome"))):
         st.info("There are no house visits for the selected date.")
-    report_download(view, "hb-daily-tally", "Synthetic daily tally" if view.demo else "NETRA daily tally",
+    report_download(view, "hb-daily-tally", "Demo daily tally" if view.demo else "NETRA daily tally",
                     [("Register date", day), ("Service area", area or "All areas"), *counts.items(),
                      ("Generated in India", rules.today())])
 
@@ -169,7 +169,7 @@ def analytics(view):
     insights.show_care_funnel(frame)
     insights.show_before_after(frame)
     rows = [(row["classification"], row["Count"]) for _, row in distribution.iterrows()]
-    report_download(view, "hb-screening-analytics", "Synthetic screening analytics" if view.demo else "NETRA screening analytics",
+    report_download(view, "hb-screening-analytics", "Demo screening analytics" if view.demo else "NETRA screening analytics",
                     [("Period", f"{start} through {end}"), ("Service area", area or "All areas"),
                      ("Age group", age or "All"), ("Coverage", "Eligible population denominator is unavailable."),
                      *totals.items(), *rows, *counts.items(), ("Generated in India", rules.today())], geo)
@@ -214,7 +214,7 @@ def settings(view):
         st.caption("No imported datasets in this workspace yet.")
     if view.demo:
         aliases = list(sorted(intake.ASSETS.glob("*.csv")))
-        chosen = st.selectbox("Original synthetic dataset", aliases, format_func=lambda path: path.name)
+        chosen = st.selectbox("Demo dataset", aliases, format_func=lambda path: path.name)
         st.download_button("Download example CSV", chosen.read_bytes(), chosen.name, "text/csv")
         st.button("Import your own data in My records", on_click=mode_for, args=("data",))
     elif view.write:

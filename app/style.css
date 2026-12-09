@@ -6,38 +6,39 @@
 @font-face { font-family: "Noto Sans Devanagari"; src: url("/app/static/fonts/NotoSansDevanagari-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --porcelain: #F3F5F7;
-  --ink: #1B2340;
-  --slate: #5B6475;
+  --porcelain: #F8EEEB;
+  --coral: #B0303B;
+  --ink: #2B1517;
+  --slate: #6E5A57;
   --pallor: #F2C4C9;
-  --haem: #B3123A;
-  --clear: #1F7A6D;
+  --haem: #A8323A;
+  --clear: #2F6B4F;
 
   --bg: var(--porcelain);
   --surface: #FFFFFF;
   --text: var(--ink);
   --muted: var(--slate);
-  --line: #D3D8E0;
+  --line: #EBD9D4;
   --refer: var(--haem);
   --refer-rule: var(--haem);
   --normal: var(--clear);
   --normal-rule: var(--clear);
-  --btn-bg: var(--ink);
+  --btn-bg: #8E1B24;
   --btn-text: #FFFFFF;
-  --focus: #3B5BDB;
+  --focus: #2B59C3;
 
   --strip: linear-gradient(90deg, #F7E1E1 0%, #E9A3A8 25%, #CF5B6B 50%, #A3153A 75%, #6E0B24 100%);
 
-  --font-display: "Bricolage Grotesque", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Sans Kannada", "Noto Sans Devanagari", serif;
   --font-body: "Atkinson Hyperlegible", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
   --on-text: #FFFFFF;          /* text on a var(--text) fill */
-  --row-final: #EEF0F4;
+  --row-final: #F6E7E3;
   --haem-tint: #F2C4C9;
   --clear-tint: #CDE4E0;
-  --accent: #3B5BDB;
-  --card-shadow: 0 1px 2px rgba(27,35,64,.06), 0 8px 24px rgba(27,35,64,.06);
+  --accent: #9E2A33;
+  --card-shadow: 0 1px 2px rgba(90,20,28,.06), 0 8px 24px rgba(90,20,28,.06);
   --glow-1: rgba(233,163,168,.16);
-  --glow-2: rgba(59,91,219,.07);
+  --glow-2: rgba(176,48,59,.08);
   --texture-opacity: .5;
   --input-bg: #FFFFFF;
 
@@ -52,30 +53,30 @@
 /* Dark tokens: swapped in for :root by ui.inject_css when the Dark toggle is on. Text versions of haem/clear are
    lightened beyond 10% because the base hues fail AA on the dark surface. */
 .nh-dark {
-  --bg: #121624;
-  --surface: #1B2133;
-  --text: #E6E9F0;
-  --muted: #9AA3B5;
-  --line: #2E3650;
+  --bg: #1C090D;
+  --surface: #2A1016;
+  --text: #F6E7E7;
+  --muted: #C9A9A9;
+  --line: #4D1F27;
   --refer: #D17189;
   --refer-rule: #C24161;
   --normal: #4C958A;
   --normal-rule: #35877C;
   --haem: #D17189;
   --clear: #4C958A;
-  --btn-bg: #E6E9F0;
-  --btn-text: #121624;
-  --focus: #8FA8FF;
-  --on-text: #121624;
-  --row-final: #232A3F;
+  --btn-bg: #C7404B;
+  --btn-text: #FFFFFF;
+  --focus: #F2A7AE;
+  --on-text: #1C090D;
+  --row-final: #341319;
   --haem-tint: #5A2836;
   --clear-tint: #1E3D39;
-  --accent: #8FA8FF;
+  --accent: #F08A70;
   --card-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
-  --glow-1: rgba(207,91,107,.14);
-  --glow-2: rgba(143,168,255,.07);
+  --glow-1: rgba(176,40,52,.22);
+  --glow-2: rgba(232,96,108,.10);
   --texture-opacity: .35;
-  --input-bg: #232A3F;
+  --input-bg: #341319;
 }
 
 
@@ -218,8 +219,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   min-height: 44px;
 }
 .nh-brand-mark {
-  width: 28px; height: 12px; border-radius: 999px;
-  background: var(--strip);
+  width: 18px; height: 18px; border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg) translateY(2px);
+  background: linear-gradient(135deg, #C7404B, #8E1B24);
   display: inline-block;
 }
 
@@ -228,7 +230,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-weight: 650;
   font-size: clamp(2.25rem, 5vw, var(--fs-64));
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
   color: var(--text);
   margin: 0.5rem 0 1rem;
   max-width: 14ch;
@@ -266,7 +268,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* Results in brief */
 .nh-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.nh-stat-num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-64); line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+.nh-stat-num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-64); line-height: 1; letter-spacing: -0.012em; color: var(--text); }
 .nh-stat-num small { font-size: var(--fs-28); font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .nh-stat-label { font-size: var(--fs-16); color: var(--text); margin: 0.5rem 0 0.25rem; max-width: 30ch; line-height: 1.4; }
 .nh-stat-ci { font-size: var(--fs-14); color: var(--muted); margin: 0; }
@@ -284,7 +286,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .nh-result { border-left: 8px solid var(--rule); background: var(--surface); padding: 1.25rem 1.5rem 1.5rem; border-radius: 0; }
 .nh-result.refer { --rule: var(--refer-rule); --state: var(--refer); }
 .nh-result.normal { --rule: var(--normal-rule); --state: var(--normal); }
-.stApp .nh-result-word { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 7vw, var(--fs-64)); line-height: 1.02; letter-spacing: -0.03em; color: var(--state); margin: 0 0 0.5rem; }
+.stApp .nh-result-word { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 7vw, var(--fs-64)); line-height: 1.02; letter-spacing: -0.012em; color: var(--state); margin: 0 0 0.5rem; }
 .nh-result-prob { font-size: var(--fs-20); color: var(--text); margin: 0 0 0.25rem; }
 .nh-result-band { font-size: var(--fs-14); color: var(--muted); margin: 0 0 1rem; }
 .nh-result h4 { font-family: var(--font-display); font-size: var(--fs-20); margin: 1rem 0 0.4rem; }
@@ -334,7 +336,7 @@ iframe { border: 0; color-scheme: normal; }
 .nh-cutoff { margin: 0 0 0.75rem; }
 .nh-cutoff-label { margin: 0; color: var(--muted); font-size: var(--fs-16); }
 .stApp .nh-cutoff-num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-64); line-height: 1;
-  letter-spacing: -0.03em; color: var(--text); margin: 0.25rem 0 0.5rem; }
+  letter-spacing: -0.012em; color: var(--text); margin: 0.25rem 0 0.5rem; }
 .nh-cutoff-num small { font-size: var(--fs-28); font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .nh-cutoff-text { margin: 0; color: var(--text); font-size: var(--fs-16); }
 
@@ -614,3 +616,4 @@ iframe { border: 0; color-scheme: normal; }
 
 .stApp ul.nh-why, .stApp ul.nh-find, .stApp ol.nh-steps-art { padding-left: 0 !important; margin-left: 0 !important; }
 .stApp ul.nh-why > li, .stApp ul.nh-find > li, .stApp ol.nh-steps-art > li { margin: 0 !important; }
+

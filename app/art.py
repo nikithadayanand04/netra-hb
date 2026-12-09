@@ -13,12 +13,12 @@ from urllib.parse import quote
 STRIP = ["#F7E1E1", "#E9A3A8", "#CF5B6B", "#A3153A", "#6E0B24"]
 
 PALETTES = {
-    "light": {"line": "#1B2340", "muted": "#5B6475", "soft": "#D3D8E0", "faint": "#E9EDF2", "surface": "#FFFFFF",
-              "bg": "#F3F5F7", "tissue": "#E48F99", "tissue_soft": "#F2C4C9", "skin": "#F1D6C2", "skin_shade": "#E2B898",
-              "nail": "#F4CDD0", "accent": "#3B5BDB", "normal": "#1F7A6D", "refer": "#B3123A", "glow": "#E9A3A8"},
-    "dark": {"line": "#E6E9F0", "muted": "#9AA3B5", "soft": "#3A4360", "faint": "#232A3F", "surface": "#1B2133",
-             "bg": "#121624", "tissue": "#E48F99", "tissue_soft": "#C98C94", "skin": "#B58D74", "skin_shade": "#97715B",
-             "nail": "#D9A9AE", "accent": "#8FA8FF", "normal": "#4C958A", "refer": "#D17189", "glow": "#CF5B6B"},
+    "light": {"line": "#2B1517", "muted": "#6E5A57", "soft": "#EBD9D4", "faint": "#F4E6E2", "surface": "#FFFFFF",
+              "bg": "#F8EEEB", "tissue": "#E48F99", "tissue_soft": "#F2C4C9", "skin": "#F1D6C2", "skin_shade": "#E2B898",
+              "nail": "#F4CDD0", "accent": "#9E2A33", "normal": "#2F6B4F", "refer": "#A8323A", "glow": "#E9A3A8"},
+    "dark": {"line": "#F6E7E7", "muted": "#C9A9A9", "soft": "#5A2830", "faint": "#341319", "surface": "#2A1016",
+             "bg": "#1C090D", "tissue": "#E48F99", "tissue_soft": "#C98C94", "skin": "#B58D74", "skin_shade": "#97715B",
+             "nail": "#D9A9AE", "accent": "#F2A7AE", "normal": "#4C958A", "refer": "#D17189", "glow": "#CF5B6B"},
 }
 
 

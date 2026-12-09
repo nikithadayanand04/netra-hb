@@ -3,7 +3,7 @@ Chart content (axis titles, model and algorithm names, table bodies) and the Abo
 
 STRINGS: dict[str, dict[str, str]] = {
     # ---------------------------------------------------------------- shell
-    "nav_home": {"en": "Home", "kn": "ಮುಖಪುಟ", "hi": "होम"},
+    "nav_home": {"en": "ASHA workspace", "kn": "ಆಶಾ ಕಾರ್ಯಕ್ಷೇತ್ರ", "hi": "आशा वर्कस्पेस"},
     "nav_screen": {"en": "Screen", "kn": "ತಪಾಸಣೆ", "hi": "जाँच"},
     "nav_results": {"en": "Results", "kn": "ಫಲಿತಾಂಶಗಳು", "hi": "नतीजे"},
     "nav_insights": {"en": "Insights", "kn": "ಒಳನೋಟಗಳು", "hi": "विश्लेषण"},
@@ -25,11 +25,6 @@ STRINGS: dict[str, dict[str, str]] = {
                    "kn": "6 ರಿಂದ 15 g/dL ವರೆಗಿನ ಹಿಮೋಗ್ಲೋಬಿನ್ ಬಣ್ಣದ ಮಾಪಕ",
                    "hi": "6 से 15 g/dL तक हीमोग्लोबिन रंग पैमाना"},
 
-    "investigation_title": {"en": "NETRA Investigation", "kn": "NETRA ತನಿಖೆ", "hi": "NETRA जाँच"},
-    "investigation_intro": {"en": "Import incident records, explore trends, and manage case files.",
-                            "kn": "ಘಟನೆಗಳ ದಾಖಲೆಗಳನ್ನು ಆಮದು ಮಾಡಿ, ಪ್ರವೃತ್ತಿಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಪ್ರಕರಣಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
-                            "hi": "घटना रिकॉर्ड आयात करें, रुझान देखें और मामलों की फ़ाइलें सँभालें।"},
-    "investigation_open": {"en": "Open Investigation Workspace", "kn": "ತನಿಖಾ ಕಾರ್ಯಸ್ಥಳ ತೆರೆಯಿರಿ", "hi": "जाँच कार्यक्षेत्र खोलें"},
     "result_evidence": {"en": "Screening details", "kn": "ತಪಾಸಣೆ ವಿವರಗಳು", "hi": "जाँच का विवरण"},
     "res_observed_band": {"en": "Observed rate in similar-score examples", "kn": "ಸಮಾನ ಅಂಕಗಳ ಉದಾಹರಣೆಗಳಲ್ಲಿ ಕಂಡ ದರ", "hi": "मिलते-जुलते स्कोर के उदाहरणों में देखी गई दर"},
     "res_band_explain": {"en": "95% Wilson interval from the 40 nearest held-out model scores. It describes the reference examples, not a personal confidence interval.",
@@ -408,12 +403,12 @@ STRINGS: dict[str, dict[str, str]] = {
     # ---------------------------------------------------------------- results page
     "res_title": {"en": "Results", "kn": "ಫಲಿತಾಂಶಗಳು", "hi": "नतीजे"},
     "res_lede": {
-        "en": "Eye model on 220 children with lab Hb (CP-AnemiC), tested with 5 x 5 repeated, patient-grouped "
-              "cross-validation. Every number comes from children the model did not see.",
-        "kn": "ಪ್ರಯೋಗಾಲಯ Hb ಇರುವ 220 ಮಕ್ಕಳ ಮೇಲಿನ ಕಣ್ಣಿನ ಮಾದರಿ (CP-AnemiC), 5 x 5 ಪುನರಾವರ್ತಿತ ರೋಗಿ-ಗುಂಪು ಅಡ್ಡ-ಪರಿಶೀಲನೆಯಿಂದ "
-              "ಪರೀಕ್ಷಿಸಲಾಗಿದೆ. ಪ್ರತಿ ಸಂಖ್ಯೆ ಮಾದರಿ ನೋಡದ ಮಕ್ಕಳಿಂದ ಬಂದಿದೆ.",
-        "hi": "लैब Hb वाले 220 बच्चों पर आँख का मॉडल (CP-AnemiC), 5 x 5 बार-बार मरीज़-समूह क्रॉस-वैलिडेशन से जाँचा गया। हर "
-              "संख्या उन बच्चों से है जिन्हें मॉडल ने नहीं देखा।",
+        "en": "How well the models behind the Screen page work, scored only on real photos they did not see. "
+              "Below that, the original eye-model study on 220 children with lab Hb (CP-AnemiC).",
+        "kn": "ತಪಾಸಣೆ ಪುಟದ ಹಿಂದಿನ ಮಾದರಿಗಳು ಎಷ್ಟು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ, ಅವು ನೋಡದ ನಿಜವಾದ ಫೋಟೋಗಳ ಮೇಲೆ ಮಾತ್ರ ಅಳೆಯಲಾಗಿದೆ. "
+              "ಅದರ ಕೆಳಗೆ, ಪ್ರಯೋಗಾಲಯ Hb ಇರುವ 220 ಮಕ್ಕಳ ಮೇಲಿನ ಮೂಲ ಕಣ್ಣಿನ ಮಾದರಿ ಅಧ್ಯಯನ (CP-AnemiC).",
+        "hi": "जाँच पेज के पीछे के मॉडल कितना अच्छा काम करते हैं, केवल उन असली फ़ोटो पर आँका गया जो उन्होंने नहीं देखीं। "
+              "उसके नीचे, लैब Hb वाले 220 बच्चों पर आँख के मूल मॉडल का अध्ययन (CP-AnemiC)।",
     },
     "res_cmp_title": {"en": "Model comparison", "kn": "ಮಾದರಿಗಳ ಹೋಲಿಕೆ", "hi": "मॉडल तुलना"},
     "res_cmp_lede": {
@@ -651,15 +646,17 @@ STRINGS: dict[str, dict[str, str]] = {
     "pipeline_title": {"en": "How a photo becomes a result", "kn": "ಫೋಟೋ ಫಲಿತಾಂಶವಾಗುವ ಬಗೆ",
                        "hi": "फ़ोटो नतीजा कैसे बनती है"},
     "t_pipeline": {"en": "Six steps, all classical: the photo is masked to tissue, reduced to colour numbers, scored by a "
-                         "soft vote of three models and compared with a threshold chosen for 80% sensitivity.",
-                   "kn": "ಆರು ಹಂತಗಳು, ಎಲ್ಲವೂ ಸಾಂಪ್ರದಾಯಿಕ: ಫೋಟೋವನ್ನು ಅಂಗಾಂಶಕ್ಕೆ ಮರೆಮಾಡಿ, ಬಣ್ಣದ ಸಂಖ್ಯೆಗಳಾಗಿ ಮಾಡಿ, ಮೂರು ಮಾದರಿಗಳ "
-                         "ಮೃದು ಮತದಿಂದ ಅಂಕ ನೀಡಿ, 80% ಸಂವೇದನಶೀಲತೆಗೆ ಆರಿಸಿದ ಮಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ.",
-                   "hi": "छह कदम, सब पारंपरिक: फ़ोटो को ऊतक तक सीमित कर, रंग संख्याओं में बदलकर, तीन मॉडलों के सॉफ़्ट वोट से "
-                         "आँककर, 80% संवेदनशीलता के लिए चुनी गई सीमा से तुलना की जाती है।"},
+                         "calibrated soft vote of six models and compared with a threshold chosen for high sensitivity.",
+                   "kn": "ಆರು ಹಂತಗಳು, ಎಲ್ಲವೂ ಸಾಂಪ್ರದಾಯಿಕ: ಫೋಟೋವನ್ನು ಅಂಗಾಂಶಕ್ಕೆ ಮರೆಮಾಡಿ, ಬಣ್ಣದ ಸಂಖ್ಯೆಗಳಾಗಿ ಮಾಡಿ, ಆರು ಮಾದರಿಗಳ "
+                         "ಮಾಪನಾಂಕಿತ ಮೃದು ಮತದಿಂದ ಅಂಕ ನೀಡಿ, ಹೆಚ್ಚಿನ ಸಂವೇದನಶೀಲತೆಗೆ ಆರಿಸಿದ ಮಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ.",
+                   "hi": "छह कदम, सब पारंपरिक: फ़ोटो को ऊतक तक सीमित कर, रंग संख्याओं में बदलकर, छह मॉडलों के कैलिब्रेटेड सॉफ़्ट "
+                         "वोट से आँककर, ऊँची संवेदनशीलता के लिए चुनी गई सीमा से तुलना की जाती है।"},
     "units_title": {"en": "Syllabus map", "kn": "ಪಠ್ಯಕ್ರಮ ನಕ್ಷೆ", "hi": "पाठ्यक्रम मानचित्र"},
-    "t_units": {"en": "All five IS353IA units are used, and only syllabus algorithms: no deep learning.",
-                "kn": "IS353IA ನ ಎಲ್ಲಾ ಐದು ಘಟಕಗಳನ್ನು ಬಳಸಲಾಗಿದೆ, ಪಠ್ಯಕ್ರಮದ ಅಲ್ಗಾರಿದಮ್‌ಗಳು ಮಾತ್ರ: ಡೀಪ್ ಲರ್ನಿಂಗ್ ಇಲ್ಲ.",
-                "hi": "IS353IA की पाँचों इकाइयाँ इस्तेमाल हुई हैं, और केवल पाठ्यक्रम के एल्गोरिदम: कोई डीप लर्निंग नहीं।"},
+    "t_units": {"en": "All five IS353IA units are used. A CNN (MobileNetV2) was also tried and did worse, so the screening models stay classical.",
+                "kn": "IS353IA ನ ಎಲ್ಲಾ ಐದು ಘಟಕಗಳನ್ನು ಬಳಸಲಾಗಿದೆ. CNN (MobileNetV2) ಅನ್ನೂ ಪ್ರಯತ್ನಿಸಲಾಯಿತು ಆದರೆ ಕಡಿಮೆ ಚೆನ್ನಾಗಿ "
+                      "ಕೆಲಸ ಮಾಡಿತು, ಆದ್ದರಿಂದ ತಪಾಸಣೆ ಮಾದರಿಗಳು ಸಾಂಪ್ರದಾಯಿಕವಾಗಿಯೇ ಇವೆ.",
+                "hi": "IS353IA की पाँचों इकाइयाँ इस्तेमाल हुई हैं। CNN (MobileNetV2) भी आज़माया गया पर उसने खराब किया, इसलिए "
+                      "जाँच मॉडल पारंपरिक ही हैं।"},
 
     # ---------------------------------------------------------------- words used inside takeaways
     "feat_lab_a_med": {"en": "redness (a*)", "kn": "ಕೆಂಪು (a*)", "hi": "लाली (a*)"},

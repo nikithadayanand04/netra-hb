@@ -42,7 +42,7 @@ def test_who_cutoffs_match_brief() -> None:
 
 
 def test_five_pages_in_nav_order_and_all_exist() -> None:
-    assert [STRINGS[k]["en"] for _, k, _, _ in ui.PAGES] == ["Home", "Screen", "Results", "Insights", "About"]
+    assert [STRINGS[k]["en"] for _, k, _, _ in ui.PAGES] == ["ASHA workspace", "Screen", "Results", "Insights", "About"]
     assert all((ROOT / "app" / script).exists() for script, *_ in ui.PAGES)
     assert all(icon in art.ICONS for *_, icon in ui.PAGES)
 

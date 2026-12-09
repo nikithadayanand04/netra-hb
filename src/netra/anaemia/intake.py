@@ -1,4 +1,4 @@
-"""Import versioned screening CSVs and install the read-only synthetic classroom data."""
+"""Import versioned screening CSVs and install the read-only demo records."""
 
 import csv
 from datetime import timedelta
@@ -118,7 +118,7 @@ def _save(conn, realm, actor, name, content, rows, issues, demo):
             else:
                 person_id = Store.write_person(conn, realm, person)
             screen_id = Store.write_screen(conn, realm, actor, person_id, values, draft=result == "Pending",
-                                           source=("Synthetic classroom · " if demo else "CSV import · ") + name)
+                                           source=("Demo · " if demo else "CSV import · ") + name)
             if demo:
                 _sample_care(conn, realm, screen_id, result, values["event_day"], line)
         except ValueError as exc:

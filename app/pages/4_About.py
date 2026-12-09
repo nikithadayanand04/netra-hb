@@ -3,6 +3,7 @@ import html
 import streamlit as st
 
 import art
+import guide
 import ui
 
 ui.setup_page("nav_about", "pages/4_About.py")
@@ -14,6 +15,19 @@ def prose(*paras: str) -> None:
     st.html('<div class="nh-prose">' + "".join(f"<p>{p}</p>" for p in paras) + "</div>")
 
 
+st.html(guide.video_banner("vessels", "Understand anaemia",
+                           "Anaemia means the blood carries too little haemoglobin, the red protein that moves oxygen "
+                           "around the body. With fewer red blood cells, the inner eyelid, nail beds and palms look paler."))
+st.html(f'<div class="nh-learn-hero">{guide.figure("vessel")}</div>'
+        '<div class="nh-learn-cards">'
+        '<div class="nh-learn-card"><span class="nh-learn-icon" aria-hidden="true">👁</span><h4>Signs</h4>'
+        '<p>Pale inner eyelids, nail beds and palms; tiredness, breathlessness, poor concentration.</p></div>'
+        '<div class="nh-learn-card"><span class="nh-learn-icon" aria-hidden="true">🩸</span><h4>Causes</h4>'
+        '<p>Most often too little iron in the diet. Also worms, malaria, blood loss and some inherited conditions.</p></div>'
+        '<div class="nh-learn-card"><span class="nh-learn-icon" aria-hidden="true">🥬</span><h4>Prevention</h4>'
+        '<p>Iron-rich foods (green leafy vegetables, pulses, meat, eggs), iron-folic acid tablets and deworming as advised '
+        'by the health centre.</p></div></div>')
+ui.spacer(small=True)
 ui.section("The problem")
 prose("Anaemia affects a majority of Indian women and young children. Confirming it needs a finger-prick and Hb "
       "test strips, which community health workers (ASHAs) often run short of. Health workers already judge pallor by eye, from the inner "
@@ -33,8 +47,8 @@ DATA = [
     ("Palm", "Anemia Detection using Palpable Palm Image Datasets from Ghana (same group). 522 original images. "
              "Labels from file names, no Hb.", "Mendeley Data (search the title)", "https://data.mendeley.com"),
     ("Eye, secondary", "Application of Machine Learning in Detecting Iron Deficiency Anemia Using Conjunctiva Image "
-                       "Dataset from Ghana (same group). It contains 220 of the CP-AnemiC images; only its other 274 "
-                       "images are used, as a separate folder-label analysis.",
+                       "Dataset from Ghana (same group). 515 original photos with folder labels; photos of the same "
+                       "children as CP-AnemiC share a cross-validation group. Added to the eye training set.",
      "Mendeley Data (search the title)", "https://data.mendeley.com"),
 ]
 rows = "".join(f'<tr><th scope="row">{html.escape(a)}</th><td>{html.escape(b)}</td>'
@@ -43,8 +57,8 @@ st.html(f'<div class="nh-table-wrap"><table class="nh-table nh-table-text"><thea
         f'<th scope="col">Dataset</th><th scope="col">Source</th></tr></thead><tbody>{rows}</tbody></table></div>'
         '<p class="nh-note">File-name ("folder") labels agree with WHO Hb labels on 97.3% of the images the Ghana and '
         'CP-AnemiC sets share, so about 3% label noise. About 88% of the Ghana files are rotated or exact copies; only '
-        'originals are used, and near-duplicate re-crops share a cross-validation group. Indian adult data (IEEE '
-        'DataPort) is pending, so nothing here has been tested on Indian patients yet.</p>')
+        'originals are used, and near-duplicate re-crops share a cross-validation group. An external test on 26 Indian '
+        'children (ImageHB sample) scored near chance, so the models are not yet validated for Indian patients.</p>')
 
 ui.spacer(small=True)
 ui.section("Method")
@@ -53,7 +67,7 @@ prose("Each photo is masked to the tissue, with glare, background and (for the e
       "chromaticity, CIELAB, HSV, the erythema index and a*/L*. A label-free redundancy filter, fitted inside each "
       "training fold, keeps at most 15.",
       "Evaluation is repeated, stratified, patient-grouped cross-validation: 5 repeats × 5 folds. Everything that "
-      "learns from data (scaling, SMOTE, feature pruning, calibration, the threshold) is fitted inside the training "
+      "learns from data (scaling, class balancing, feature pruning, calibration, the threshold) is fitted inside the training "
       "fold only. The headline is the mean over 25 held-out folds with a 95% corrected interval. The threshold is "
       "chosen for at least 80% sensitivity, because a missed anaemic child costs more than an extra blood test.")
 UNITS = [
@@ -66,9 +80,9 @@ UNITS = [
     ("V", "K-means, cluster validity", "Pallor clusters with elbow, silhouette and purity (Insights, Clusters)"),
 ]
 PIPELINE = [("photo", "Photo", "eyelid, palm or nail"), ("mask", "Crop / mask", "tight oval crop; glare and makeup removed"),
-            ("features", "Colour features", "23 statistics, at most 15 kept"),
-            ("model", "Model", "soft vote of KNN, AdaBoost, random forest"),
-            ("threshold", "Threshold", "set for 80% sensitivity"), ("result", "Result", "Refer for Hb test or Normal")]
+            ("features", "Colour features", "23 statistics plus 8 derived"),
+            ("model", "Model", "calibrated soft vote of six models"),
+            ("threshold", "Threshold", "set for high sensitivity"), ("result", "Result", "Refer for Hb test or Normal")]
 arrow = ui.icon("arrow", "nh-pipe-arrow")
 steps = arrow.join(f'<div class="nh-pipe-step">{art.img(art.pipeline_node(k, m))}<b>{html.escape(name)}</b>'
                    f'<span>{html.escape(sub)}</span></div>' for k, name, sub in PIPELINE)
@@ -84,23 +98,22 @@ st.html(f'<h3 class="nh-sub">{html.escape(ui.t("units_title"))}</h3><p class="nh
 
 ui.spacer(small=True)
 ui.section("Honest results")
-final = ui.read_result("final.json")
-if final is None:
-    ui.missing("results/final.json", "tune_models")
+robust = ui.read_result("robust_models.json")
+if robust is None:
+    ui.missing("results/robust_models.json", "train_robust")
 else:
-    fm = final["headline"]["fold_mean"]
+    def line(site: str, name: str) -> str:
+        c = robust[site]["robust"]["clean"]
+        return (f"{name}: ROC-AUC {c['roc_auc']:.2f}, sensitivity {c['sensitivity']:.2f}, "
+                f"specificity {c['specificity']:.2f}")
 
-    def ci(m: str) -> str:
-        v = fm[m]
-        return f"{v['value']:.2f} (95% interval {v['ci_low']:.2f} to {min(v['ci_high'], 1):.2f})"
-
-    prose(f"The final eye model (a soft vote of KNN, AdaBoost and random forest) reaches ROC-AUC {ci('roc_auc')}, "
-          f"sensitivity {ci('sensitivity')} and specificity {ci('specificity')}.",
-          "In plain terms: it catches about four in five anaemic children but also sends about four in ten healthy "
-          "children for a blood test they did not need. That is a useful pre-filter, not a replacement for the test. "
-          "The intervals are wide because 220 children is a small sample.",
-          "Palm and nail look similar on their own data, but they use different children and folder labels, so they "
-          "are not a fair comparison with the eye (see Insights).")
+    prose("The Screen page uses one calibrated soft-vote ensemble per site (gradient boosting, extra trees, random "
+          "forest, logistic regression, SVM and KNN). Scored on real photos the model did not see:",
+          "<br>".join(line(s, n) for s, n in (("eye", "Eyelid"), ("palm", "Palm"), ("nail", "Nail")) if s in robust),
+          "In plain terms: the eyelid model catches about four in five anaemic children and sends about one in four "
+          "healthy children for a blood test they did not need. That is a useful pre-filter, not a replacement for "
+          "the test. Palm and nail use folder labels without Hb values, so they are not a fair comparison with the eye. "
+          "Full numbers are on the Results page.")
 
 ui.spacer(small=True)
 ui.known_limits()
@@ -109,8 +122,8 @@ ui.section(ui.t("future_title"))
 prose("<strong>Sclera-referenced colour normalisation.</strong> The white of the eye is a natural colour reference in "
       "the same photo; correcting the light cast with it, instead of grey-world, should keep the redness signal. None of "
       "the photos available to us show the sclera, so this needs new data.",
-      "<strong>Indian data.</strong> Testing on Indian children and adults (the IEEE DataPort multi-site set, access "
-      "pending), across skin tones, phones and lighting, and an external test on Eyes-defy-anemia.")
+      "<strong>Indian data.</strong> The models did not transfer to the ImageHB sample of Indian children. Training "
+      "on Indian photos across skin tones, phones and lighting is the next step.")
 ui.spacer(small=True)
 st.html('<aside class="nh-disclaimer"><h4>Not a diagnosis</h4><p>Netra-Hb is a student research prototype and a '
         'screening aid for health workers. It does not diagnose anaemia or measure haemoglobin. Every "Refer" and '

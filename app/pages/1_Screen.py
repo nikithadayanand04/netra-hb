@@ -6,6 +6,7 @@ import streamlit as st
 from streamlit_image_coordinates import streamlit_image_coordinates
 
 import art
+import guide
 import screen_core as core
 import result_card
 import ui
@@ -200,6 +201,10 @@ if res is not None:
         items = "".join(f'<li>{ui.icon(i)}<span>{html.escape(text)}</span></li>' for i, text in plain_reasons(res, refer))
         st.html(f'<div class="nh-result-body"><h4>{html.escape(t("why"))}</h4><ul class="nh-reasons">{items}</ul>'
                 f'<p class="nh-result-caveat">{html.escape(t("result_footer"))}</p></div>')
+        st.html('<div class="nh-result-body"><h4>Compare with the guide</h4>'
+                '<p class="nh-result-caveat">Left: pale (anaemic). Right: pink (normal). '
+                'Is this child\'s colour closer to the left or the right?</p>'
+                f'<div class="nh-compare-guide">{guide.figure(res["site"])}</div></div>')
 
     screening_details(res, state, c)
     show_result_card(res, state, refer, c)
@@ -283,13 +288,17 @@ with right:
             f'<p class="nh-cutoff-text">{html.escape(t("cutoff_text", c=f"{c:g}"))}</p></div>')
 
 ui.spacer(small=True)
+steps = "".join(
+    f'<li class="{"on" if ss.scr_site == site else ""}"><span>{i}</span>{html.escape(t("site_" + site))}</li>'
+    for i, site in enumerate(SITE_ORDER, 1))
+st.html(f'<ol class="nh-stepper" aria-label="Body sites, in recommended order">{steps}</ol>')
 cols = st.columns(3, gap="large")
 for rank, (col, site) in enumerate(zip(cols, SITE_ORDER), 1):
     on = ss.scr_site == site and not (ss.scr_img or {}).get("sample")
     with col, st.container(key=f"nh_site_{site}{'_on' if on else ''}"):
         tips = "".join(f"<li>{ui.icon(i, 'nh-icon-sm')}{html.escape(t(k))}</li>" for i, k in TIPS[site])
         badge = f'<span class="nh-rec">{html.escape(t("recommended"))}</span>' if rank == 1 else ""
-        st.html(f'{art.img(art.guide(site, m), cls="nh-guide-img")}'
+        st.html(f'{guide.figure(site, cls="nh-site-guide")}'
                 f'<h3 class="nh-site-name"><span class="nh-rank">{rank}</span>{ui.icon(SITE_ICON[site])}'
                 f'{html.escape(t("site_" + site))}{badge}</h3>'
                 f'<p class="nh-site-rank">{html.escape(t("rank_" + site))}</p>'

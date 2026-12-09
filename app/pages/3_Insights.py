@@ -9,6 +9,7 @@ import streamlit as st
 from scipy.stats import spearmanr
 
 import art
+import guide
 import ui
 
 ui.setup_page("nav_insights", "pages/3_Insights.py")
@@ -16,6 +17,12 @@ t = ui.t
 tk = ui.tokens()
 m = ui.mode()
 ui.page_title(t("ins_title"), t("ins_lede"))
+ui.section("What the model looks at", "Anaemia makes tissue paler. The model measures that colour change at three sites.")
+st.html('<div class="nh-guide-strip">'
+        f'<div>{guide.figure("eye")}<h4>Inner eyelid</h4><p>Most reliable across skin tones. Pink rim when healthy, pale when anaemic.</p></div>'
+        f'<div>{guide.figure("nail")}<h4>Nail bed</h4><p>Pink under the nail when healthy, whitish when anaemic.</p></div>'
+        f'<div>{guide.figure("palm")}<h4>Palm</h4><p>Pallor in the palm creases; harder to read on darker skin.</p></div></div>')
+ui.spacer()
 
 SERIES = tk["series"]   # strong to faint neutral series colours for the active mode
 SITE_STYLE = {"eye": (SERIES[0], "solid", "Eye (CP-AnemiC, Hb labels)"), "palm": (SERIES[1], "solid", "Palm (folder labels)"),
@@ -197,7 +204,7 @@ with tab_sites:
             g = curves.groupby(["site", "n_target"]).roc_auc
             mean, q_lo, q_hi = g.mean(), g.quantile(0.1), g.quantile(0.9)
             fig = go.Figure()
-            band = "rgba(154,163,181,0.14)" if ui.is_dark() else "rgba(91,100,117,0.10)"
+            band = "rgba(201,169,169,0.14)" if ui.is_dark() else "rgba(91,100,117,0.10)"
             for s in ("eye", "palm", "nail", "eye_extra"):
                 if s not in mean.index.get_level_values(0):
                     continue

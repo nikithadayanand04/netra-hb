@@ -282,7 +282,7 @@ def results(view):
     table(timeline, ("event_day", "measured_day", "raw_value", "unit", "method", "classification", "referral_status", "follow_status"))
     if row["status"] == "Completed":
         report_download(view, f"hb-screening-{identifier}",
-                        "Synthetic classroom screening" if view.demo else "NETRA Hb screening result", [
+                        "Demo screening" if view.demo else "NETRA Hb screening result", [
             ("Beneficiary ID", row["code"]), ("Screening date", row["event_day"]), ("Measured date", row["measured_day"]),
             ("Reported Hb", f'{row["raw_value"]} {row["unit"]}'), ("Method", row["method"]),
             ("Classification", result["classification"]), ("Guideline", result["guideline"]), ("Source", result["source"]),

@@ -17,14 +17,14 @@ APP_DIR = Path(__file__).resolve().parent
 ROOT = APP_DIR.parent
 RESULTS_DIR = ROOT / "outputs" / "results"
 
-PORCELAIN, INK, SLATE, PALLOR, HAEM, CLEAR = "#F3F5F7", "#1B2340", "#5B6475", "#F2C4C9", "#B3123A", "#1F7A6D"
+PORCELAIN, INK, SLATE, PALLOR, HAEM, CLEAR = "#F8EEEB", "#2B1517", "#6E5A57", "#F2C4C9", "#A8323A", "#2F6B4F"
 STRIP_STOPS = art.STRIP
 HB_MIN, HB_MAX = 6.0, 15.0
 # Text versions of haem/clear are lightened in dark mode: the base hues fail AA on the dark surface
-LIGHT = {"bg": PORCELAIN, "surface": "#FFFFFF", "text": INK, "muted": SLATE, "line": "#D3D8E0", "grid": "#E1E5EB",
-         "refer": HAEM, "normal": CLEAR, "series": [INK, SLATE, "#7E8799", "#A3ABBA"], "cell": "#E4E8EE"}
-DARK = {"bg": "#121624", "surface": "#1B2133", "text": "#E6E9F0", "muted": "#9AA3B5", "line": "#2E3650", "grid": "#262D44",
-        "refer": "#D17189", "normal": "#4C958A", "series": ["#E6E9F0", "#B4BCCB", "#8E97A9", "#6F7890"], "cell": "#2A3248"}
+LIGHT = {"bg": PORCELAIN, "surface": "#FFFFFF", "text": INK, "muted": SLATE, "line": "#EBD9D4", "grid": "#F1E3DF",
+         "refer": HAEM, "normal": CLEAR, "series": [INK, SLATE, "#7E8799", "#A3ABBA"], "cell": "#F2E4E0"}
+DARK = {"bg": "#1C090D", "surface": "#2A1016", "text": "#F6E7E7", "muted": "#C9A9A9", "line": "#4D1F27", "grid": "#3B151B",
+        "refer": "#D17189", "normal": "#4C958A", "series": ["#F6E7E7", "#DDBBBB", "#B58F8F", "#8E6A6A"], "cell": "#3B151B"}
 
 _FACE = '@font-face {{ font-family: "{f}"; src: url("/app/static/fonts/{file}") format("truetype"); font-weight: {w}; font-display: swap; }}'
 FONT_FACES = "\n".join(_FACE.format(f=f, file=file, w=w) for f, file, w in (
@@ -33,7 +33,7 @@ FONT_FACES = "\n".join(_FACE.format(f=f, file=file, w=w) for f, file, w in (
     ("Bricolage Grotesque", "BricolageGrotesque-VF.ttf", "200 800"),
     ("Noto Sans Kannada", "NotoSansKannada-VF.ttf", "100 900"),
     ("Noto Sans Devanagari", "NotoSansDevanagari-VF.ttf", "100 900")))
-DISPLAY_FONT = "Bricolage Grotesque, Noto Sans Kannada, Noto Sans Devanagari, sans-serif"
+DISPLAY_FONT = "Iowan Old Style, Palatino Linotype, Palatino, Georgia, Noto Sans Kannada, Noto Sans Devanagari, serif"
 BODY_FONT = "Atkinson Hyperlegible, Noto Sans Kannada, Noto Sans Devanagari, sans-serif"
 
 LANGS = {"en": "English", "kn": "ಕನ್ನಡ", "hi": "हिंदी"}
@@ -76,7 +76,7 @@ def t(key: str, **fmt: Any) -> str:
 
 
 def inject_css() -> None:
-    css = (APP_DIR / "style.css").read_text(encoding="utf-8")
+    css = (APP_DIR / "style.css").read_text(encoding="utf-8") + (APP_DIR / "collage.css").read_text(encoding="utf-8")
     if is_dark():
         css = css.replace(".nh-dark {", ":root {")
     st.html(f"<style>{css}{art.icon_css()}</style>")
@@ -181,10 +181,10 @@ html, body { margin: 0; padding: 0; background: transparent; color: var(--text);
 .photo { position: relative; flex: none; width: var(--pw); }
 .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .photo .ring { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(27,35,64,.5); }
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(90,20,28,.5); }
 .scale { position: relative; flex: 1; min-width: 0; padding-top: var(--top); }
 .bar { position: relative; height: var(--bh); border-radius: 999px; background: linear-gradient(90deg, __STOPS__);
-  box-shadow: inset 0 0 0 1px rgba(27,35,64,.16), 0 1px 2px rgba(27,35,64,.10); overflow: hidden; }
+  box-shadow: inset 0 0 0 1px rgba(90,20,28,.16), 0 1px 2px rgba(90,20,28,.10); overflow: hidden; }
 .bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 46%, rgba(0,0,0,0) 54%, rgba(0,0,0,.08) 100%); }
 .cut { position: absolute; top: calc(var(--top) - 10px); height: calc(var(--bh) + 20px); width: 0;
@@ -202,7 +202,7 @@ html, body { margin: 0; padding: 0; background: transparent; color: var(--text);
 .swatch { position: absolute; top: 24px; width: 44px; margin-left: -22px; display: flex; flex-direction: column;
   align-items: center; will-change: transform; }
 .chip { width: 44px; height: 44px; border-radius: 10px; border: 3px solid #fff;
-  box-shadow: 0 6px 18px rgba(27,35,64,.28), 0 0 0 1px rgba(27,35,64,.18); }
+  box-shadow: 0 6px 18px rgba(90,20,28,.28), 0 0 0 1px rgba(90,20,28,.18); }
 .stem { width: 2px; height: calc(var(--top) - 74px); background: var(--text); opacity: .6; }
 .swatch span { position: absolute; bottom: calc(100% + 4px); white-space: nowrap; font-size: 14px; font-weight: 700; }
 .hidden { opacity: 0; }

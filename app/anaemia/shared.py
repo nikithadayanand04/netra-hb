@@ -9,6 +9,9 @@ import pandas as pd
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 import streamlit as st
+from pathlib import Path
+
+COLLAGE_CSS = Path(__file__).resolve().parents[1] / "collage.css"
 
 from netra.anaemia import explain, rules
 
@@ -90,25 +93,29 @@ def title(view, page):
 def stylesheet():
     st.html("""
     <style>
-    :root {--asha-ink:#162944;--asha-teal:#176c5e;--asha-pale:#e4f2ee;--asha-line:#d5e1e6;--asha-body:#35495f}
-    .stApp {background:#f4f7f9;}
+    :root {--asha-ink:#2B1517;--asha-teal:#2F6B4F;--asha-coral:#B0303B;--asha-pale:#EAF1EC;--asha-line:#EBD9D4;--asha-body:#5A4542}
+    @font-face {font-family:"Atkinson Hyperlegible";src:url("/app/static/fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+    @font-face {font-family:"Atkinson Hyperlegible";src:url("/app/static/fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+    @font-face {font-family:"Bricolage Grotesque";src:url("/app/static/fonts/BricolageGrotesque-VF.ttf") format("truetype");font-weight:200 800;font-display:swap}
+    .stApp {background:#F8EEEB;font-family:"Atkinson Hyperlegible","Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif}
+    .stApp h1,.stApp h2,.stApp h3,.asha-heading h1 {font-family:'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Sans Kannada', 'Noto Sans Devanagari', serif;font-weight:600}
     .stApp .stMainBlockContainer {padding-top:3.1rem;max-width:1180px;}
     .stApp h1,.stApp h2,.stApp h3 {color:var(--asha-ink);letter-spacing:-.018em}
     .stApp [data-testid="stHeadingWithActionElements"] h3 {padding-top:.4rem}
-    .asha-brand {font-weight:800;letter-spacing:.11em;color:var(--asha-teal);font-size:.83rem}
+    .asha-brand {font-weight:800;letter-spacing:.11em;color:#8E1B24;font-size:.83rem}
     .asha-brand span {font-weight:600;letter-spacing:0}
-    .asha-heading {padding:1.2rem 1.35rem;border:1px solid var(--asha-line);border-radius:16px;background:white;
-                  border-top:4px solid var(--asha-teal);margin:0 0 .65rem}
+    .asha-heading {padding:1.3rem 1.45rem;border:1px solid var(--asha-line);border-radius:20px;background:white;
+                  border-top:4px solid var(--asha-coral);margin:0 0 .65rem}
     .asha-heading h1 {margin:.3rem 0 .35rem;padding:0;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.12}
     .asha-heading p {margin:0;max-width:68ch;color:var(--asha-body);font-size:1.07rem}
     .asha-patient {background:white;border:1px solid var(--asha-line);border-radius:14px;padding:1rem 1.15rem}
     .asha-patient p {font-size:1.2rem;line-height:1.55;margin:.5rem 0;color:var(--asha-ink)}
     .asha-patient strong {font-size:1.45rem;color:var(--asha-teal)}
-    .asha-patient.urgent {border-left:5px solid #ab264a}
-    .asha-patient.urgent strong {color:#9d2142}
-    .stApp [data-testid="stMetric"] {background:#fff}
-    .stApp button[kind^="primary"] {background:var(--asha-teal);border-color:var(--asha-teal);color:white}
-    .stApp button[kind^="primary"]:hover {background:#104f46;border-color:#104f46;color:white}
+    .asha-patient.urgent {border-left:5px solid #A8323A}
+    .asha-patient.urgent strong {color:#A8323A}
+    .stApp [data-testid="stMetric"] {background:#fff;border-radius:16px}
+    .stApp button[kind^="primary"] {background:#8E1B24;border-color:#8E1B24;color:white;border-radius:999px}
+    .stApp button[kind^="primary"]:hover {background:#6E1219;border-color:#6E1219;color:white}
     .stApp button[kind^="primary"],.stApp button[kind^="secondary"],.stApp [role="radiogroup"] label {min-height:44px}
     .stApp button:focus-visible,.stApp a:focus-visible {outline:2px solid #188977;outline-offset:2px}
     .asha-note {padding:.85rem 1rem;background:var(--asha-pale);border:1px solid #cce2d9;border-radius:9px;color:#134a42}
@@ -121,6 +128,7 @@ def stylesheet():
     }
     </style>
     """)
+    st.html(f"<style>{COLLAGE_CSS.read_text(encoding='utf-8')}</style>")
 
 
 def table(items, columns=None, key=None):

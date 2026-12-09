@@ -29,3 +29,4 @@ outputs/models/*
 .coverage
 htmlcov/
 *.egg-info/
+DEMO_LOGIN.md
