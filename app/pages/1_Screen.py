@@ -172,12 +172,30 @@ def show_result_card(result, state, refer, age_cutoff):
             st.caption(summary)
 
 
-res = ss.scr_result
-if res is not None:
+# Webcam and phone photos are darker and bluer than the training photos, which makes healthy tissue read as pale
+# (see the report, Section 4.4). For the user's own photos the app therefore refers only when the colour-implied Hb
+# is clearly below the cut-off AND the colours look like the training photos; anything in between is "unclear".
+OWN_PHOTO_REFER_HB = 10.0   # g/dL: an own photo is referred only when its colour-implied Hb is below this
+
+
+def decide(res: dict, c: float) -> str:
+    if res["sample"]:
+        return "refer" if res["position"] < c else "normal"
+    if not all(v["ok"] for v in res["checks"].values()):
+        return "unclear"
+    if res["position"] >= c:
+        return "normal"
+    if res["position"] < min(OWN_PHOTO_REFER_HB, c) and not res["familiarity"]["unfamiliar"]:
+        return "refer"
+    return "unclear"
+
+
+def show_result(res: dict) -> None:
     ui.spacer(small=True)
     c = cutoff()
-    refer = res["position"] < c
-    state = "refer" if refer else "normal"
+    state = decide(res, c)
+    refer = state == "refer"
+    own_photo = not res["sample"]
     animate = res["id"] not in ss.scr_animated
     ss.scr_animated.add(res["id"])
     st.html('<span id="nh-result"></span>')
@@ -188,8 +206,9 @@ if res is not None:
                    if low_confidence(res) else "")
             st.html(f'<div class="nh-result-head" aria-live="polite">{tag}'
                     f'<p class="nh-result-word">{html.escape(t(state))}</p></div>')
-        with gauge_col:
-            ui.gauge(res["p"], refer, animate=animate)
+        if state != "unclear":
+            with gauge_col:
+                ui.gauge(res["p"], refer, animate=animate)
         ui.hb_strip(hb=float(np.clip(res["position"], ui.HB_MIN, ui.HB_MAX)), swatch_rgb=res["swatch"], threshold=c,
                     photo_url=res["thumb"], photo_point=res["thumb_point"], animate=animate, photo_width=88,
                     bar_height=26)
@@ -198,16 +217,25 @@ if res is not None:
         chips = "".join(f'<div class="nh-swatch {cls}">{art.img(art.swatch_chip(rgb, m))}<span>{html.escape(t(k))}</span></div>'
                         for cls, rgb, k in swatches)
         st.html(f'<div class="nh-swatch-row"><h4>{html.escape(t("swatch_title"))}</h4><div class="nh-swatches">{chips}</div></div>')
-        items = "".join(f'<li>{ui.icon(i)}<span>{html.escape(text)}</span></li>' for i, text in plain_reasons(res, refer))
+        reasons = ([("alert", t("unclear_why_1")), ("halfsun", t("unclear_why_2")), ("light", t("unclear_why_3"))]
+                   if state == "unclear" else plain_reasons(res, refer))
+        items = "".join(f'<li>{ui.icon(i)}<span>{html.escape(text)}</span></li>' for i, text in reasons)
+        note = f'<p class="nh-result-caveat">{html.escape(t("own_photo_note"))}</p>' if own_photo else ""
         st.html(f'<div class="nh-result-body"><h4>{html.escape(t("why"))}</h4><ul class="nh-reasons">{items}</ul>'
-                f'<p class="nh-result-caveat">{html.escape(t("result_footer"))}</p></div>')
+                f'{note}<p class="nh-result-caveat">{html.escape(t("result_footer"))}</p></div>')
         st.html('<div class="nh-result-body"><h4>Compare with the guide</h4>'
                 '<p class="nh-result-caveat">Left: pale (anaemic). Right: pink (normal). '
                 'Is this child\'s colour closer to the left or the right?</p>'
                 f'<div class="nh-compare-guide">{guide.figure(res["site"])}</div></div>')
 
     screening_details(res, state, c)
-    show_result_card(res, state, refer, c)
+    if state != "unclear":   # the card has no "unclear" form; ask for a retake instead
+        show_result_card(res, state, refer, c)
+
+
+# A sample's result sits under the gallery; an own photo's result is drawn under the photo (see the end of the page)
+if ss.scr_result is not None and ss.scr_result["sample"]:
+    show_result(ss.scr_result)
 
 
 # ---------------------------------------------------------------- 2. your own photo (secondary)
@@ -271,7 +299,8 @@ def photo_panel(img: dict) -> None:
     ok = all(v["ok"] for v in photo.checks.values())
     ui.note(t("photo_ok") if ok else t("retake_" + site), warn=not ok)
     st.caption(" · ".join(f"{name} {value}" for name, value in check_labels(photo.checks)))
-    st.button(t("analyse"), type="primary", disabled=not ok, key="scr_analyse", on_click=run_analysis)
+    # always clickable: a failed photo check gives an "unclear, retake" result instead of a dead button
+    st.button(t("analyse"), type="primary", key="scr_analyse", on_click=run_analysis)
 
 
 ui.spacer()
@@ -321,6 +350,9 @@ if ss.scr_site is not None and not (ss.scr_img or {}).get("sample"):
             ui.empty_state("no_photo")
         else:
             photo_panel(ss.scr_img)
+
+if ss.scr_result is not None and not ss.scr_result["sample"]:
+    show_result(ss.scr_result)
 
 if anchor := ss.pop("scr_scroll", None):
     scroll_to(anchor)

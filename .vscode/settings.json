@@ -1,0 +1,15 @@
+{
+  "python.defaultInterpreterPath": "/opt/homebrew/bin/python3.11",
+  "python.analysis.extraPaths": [
+    "/Volumes/NO NAME/netra-hb-work/pylib",
+    "/Volumes/NO NAME/netra-hb-work/pylib_app",
+    "${workspaceFolder}/src"
+  ],
+  "terminal.integrated.env.osx": {
+    "PYTHONPATH": "/Volumes/NO NAME/netra-hb-work/pylib:/Volumes/NO NAME/netra-hb-work/pylib_app:${workspaceFolder}:${workspaceFolder}/src",
+    "TMPDIR": "/Volumes/NO NAME/netra-hb-work/tmp"
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests/test_ui.py", "tests/test_app.py", "tests/test_anaemia.py"],
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Netra HB app (Streamlit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app/Home.py", "--global.developmentMode", "false", "--server.port", "8501"],
+      "python": "/opt/homebrew/bin/python3.11",
+      "pythonArgs": ["-s"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "/Volumes/NO NAME/netra-hb-work/pylib:/Volumes/NO NAME/netra-hb-work/pylib_app:${workspaceFolder}:${workspaceFolder}/src",
+        "TMPDIR": "/Volumes/NO NAME/netra-hb-work/tmp"
+      },
+      "justMyCode": true
+    }
+  ]
+}

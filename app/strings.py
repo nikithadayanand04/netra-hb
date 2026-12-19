@@ -282,6 +282,25 @@ STRINGS: dict[str, dict[str, str]] = {
                      "hi": "इसी तरह स्कोर करने वाले बच्चों में {lo}–{hi}% को एनीमिया था।"},
     "gauge_label": {"en": "chance of anaemia", "kn": "ರಕ್ತಹೀನತೆಯ ಸಾಧ್ಯತೆ", "hi": "एनीमिया की संभावना"},
     "low_conf": {"en": "Low confidence", "kn": "ಕಡಿಮೆ ವಿಶ್ವಾಸ", "hi": "कम भरोसा"},
+    "unclear": {"en": "Unclear: retake in daylight", "kn": "ಸ್ಪಷ್ಟವಿಲ್ಲ: ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ತೆಗೆಯಿರಿ",
+                "hi": "अस्पष्ट: दिन की रोशनी में फिर से लें"},
+    "own_photo_note": {"en": "Webcam and phone photos are darker and bluer than the training photos, so the app uses a "
+                             "stricter cut-off for them: it refers only when the colour suggests Hb below 10 g/dL. Not yet "
+                             "validated on laptop or phone cameras.",
+                       "kn": "ವೆಬ್‌ಕ್ಯಾಮ್ ಮತ್ತು ಫೋನ್ ಫೋಟೋಗಳು ತರಬೇತಿ ಫೋಟೋಗಳಿಗಿಂತ ಕಪ್ಪು ಮತ್ತು ನೀಲಿಯಾಗಿರುತ್ತವೆ, ಆದ್ದರಿಂದ ಆ್ಯಪ್ "
+                             "ಕಠಿಣ ಮಿತಿಯನ್ನು ಬಳಸುತ್ತದೆ: ಬಣ್ಣ Hb 10 g/dL ಗಿಂತ ಕಡಿಮೆ ಎಂದು ತೋರಿದಾಗ ಮಾತ್ರ ಕಳುಹಿಸುತ್ತದೆ. ಲ್ಯಾಪ್‌ಟಾಪ್ ಅಥವಾ ಫೋನ್ "
+                             "ಕ್ಯಾಮೆರಾಗಳಲ್ಲಿ ಇನ್ನೂ ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ.",
+                       "hi": "वेबकैम और फ़ोन की फ़ोटो प्रशिक्षण फ़ोटो से गहरी और नीली होती हैं, इसलिए ऐप इनके लिए सख़्त "
+                             "सीमा रखता है: रंग से Hb 10 g/dL से कम लगने पर ही भेजता है। लैपटॉप या फ़ोन कैमरों पर अभी जाँचा नहीं गया।"},
+    "unclear_why_1": {"en": "This camera makes healthy tissue look paler than the photos the model learned from.",
+                      "kn": "ಈ ಕ್ಯಾಮೆರಾ ಆರೋಗ್ಯಕರ ಅಂಗಾಂಶವನ್ನು ಮಾದರಿ ಕಲಿತ ಫೋಟೋಗಳಿಗಿಂತ ಹೆಚ್ಚು ಬಿಳಿಚಿದಂತೆ ತೋರಿಸುತ್ತದೆ.",
+                      "hi": "यह कैमरा स्वस्थ ऊतक को मॉडल की सीखी फ़ोटो से ज़्यादा फीका दिखाता है।"},
+    "unclear_why_2": {"en": "The colour is near the cut-off or unlike the training photos, so the app will not call it anaemic.",
+                      "kn": "ಬಣ್ಣ ಮಿತಿಯ ಹತ್ತಿರ ಅಥವಾ ತರಬೇತಿ ಫೋಟೋಗಳಿಗಿಂತ ಭಿನ್ನವಾಗಿದೆ, ಆದ್ದರಿಂದ ಆ್ಯಪ್ ಇದನ್ನು ರಕ್ತಹೀನತೆ ಎಂದು ಹೇಳುವುದಿಲ್ಲ.",
+                      "hi": "रंग सीमा के पास है या प्रशिक्षण फ़ोटो जैसा नहीं है, इसलिए ऐप इसे एनीमिया नहीं कहेगा।"},
+    "unclear_why_3": {"en": "Retake by a window in daylight, without flash, with the tissue filling the box.",
+                      "kn": "ಕಿಟಕಿಯ ಬಳಿ ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ, ಫ್ಲ್ಯಾಶ್ ಇಲ್ಲದೆ, ಅಂಗಾಂಶ ಚೌಕವನ್ನು ತುಂಬುವಂತೆ ಮತ್ತೆ ತೆಗೆಯಿರಿ.",
+                      "hi": "खिड़की के पास दिन की रोशनी में, बिना फ़्लैश के, ऊतक से बॉक्स भरते हुए फिर से लें।"},
     "unfamiliar": {"en": "This photo looks unlike the training photos, so the result is less reliable.",
                    "kn": "ಈ ಫೋಟೋ ತರಬೇತಿ ಫೋಟೋಗಳಂತೆ ಕಾಣುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಫಲಿತಾಂಶ ಕಡಿಮೆ ವಿಶ್ವಾಸಾರ್ಹ.",
                    "hi": "यह फ़ोटो ट्रेनिंग फ़ोटो जैसी नहीं दिखती, इसलिए नतीजा कम भरोसेमंद है।"},

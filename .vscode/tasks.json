@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Netra HB app",
+      "type": "shell",
+      "command": "/opt/homebrew/bin/python3.11",
+      "args": ["-s", "-m", "streamlit", "run", "app/Home.py",
+               "--global.developmentMode", "false", "--server.port", "8501"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "/Volumes/NO NAME/netra-hb-work/pylib:/Volumes/NO NAME/netra-hb-work/pylib_app:${workspaceFolder}:${workspaceFolder}/src",
+          "TMPDIR": "/Volumes/NO NAME/netra-hb-work/tmp"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "runOptions": { "runOn": "folderOpen" }
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": "/opt/homebrew/bin/python3.11",
+      "args": ["-s", "-m", "pytest", "-q", "tests/test_ui.py", "tests/test_app.py", "tests/test_anaemia.py"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "/Volumes/NO NAME/netra-hb-work/pylib:/Volumes/NO NAME/netra-hb-work/pylib_app:${workspaceFolder}:${workspaceFolder}/src",
+          "TMPDIR": "/Volumes/NO NAME/netra-hb-work/tmp"
+        }
+      },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

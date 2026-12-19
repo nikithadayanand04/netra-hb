@@ -20,6 +20,7 @@
   --muted: var(--slate);
   --line: #EBD9D4;
   --refer: var(--haem);
+  --unclear: #9A5F0E;
   --refer-rule: var(--haem);
   --normal: var(--clear);
   --normal-rule: var(--clear);
@@ -54,6 +55,7 @@
    lightened beyond 10% because the base hues fail AA on the dark surface. */
 .nh-dark {
   --bg: #1C090D;
+  --unclear: #E3A857;
   --surface: #2A1016;
   --text: #F6E7E7;
   --muted: #C9A9A9;
@@ -361,10 +363,11 @@ iframe { border: 0; color-scheme: normal; }
 [data-testid="stCameraInput"] video, [data-testid="stCameraInput"] img { border-radius: 12px; }
 
 /* Result: square corners, thick left rule in the state colour, the strip inside the panel */
-.st-key-nh_result_refer, .st-key-nh_result_normal {
+.st-key-nh_result_refer, .st-key-nh_result_normal, .st-key-nh_result_unclear {
   background: var(--surface); border-left: 8px solid var(--rule); padding: 1.25rem 1.5rem 1.5rem; border-radius: 0; gap: 0.5rem; }
 .st-key-nh_result_refer { --rule: var(--refer-rule); --state: var(--refer); }
 .st-key-nh_result_normal { --rule: var(--normal-rule); --state: var(--normal); }
+.st-key-nh_result_unclear { --rule: #C9892B; --state: var(--unclear); }
 .nh-result-sev { margin: 0; font-size: var(--fs-16); color: var(--text); }
 .nh-result-body h4, .nh-result-head + h4 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-20); margin: 1rem 0 0.4rem; color: var(--text); }
 .nh-result-body ul { margin: 0; padding-left: 1.2rem; }
@@ -374,7 +377,7 @@ iframe { border: 0; color-scheme: normal; }
 
 @media (max-width: 640px) {
   .stApp .nh-cutoff-num { font-size: var(--fs-40); }
-  .st-key-nh_result_refer, .st-key-nh_result_normal { padding: 1rem; border-left-width: 6px; }
+  .st-key-nh_result_refer, .st-key-nh_result_normal, .st-key-nh_result_unclear { padding: 1rem; border-left-width: 6px; }
 }
 
 /* Safeguards */
@@ -596,7 +599,7 @@ iframe { border: 0; color-scheme: normal; }
   border: 1.5px solid var(--normal-rule); border-radius: 999px; padding: 0.1rem 0.6rem; white-space: nowrap; }
 .nh-site-rank { margin: 0 0 0.35rem; font-weight: 700; color: var(--text); font-size: var(--fs-16); }
 .nh-result-head .nh-conf { margin-bottom: 0.5rem; }
-.stApp .st-key-nh_result_refer .nh-result-word, .stApp .st-key-nh_result_normal .nh-result-word { margin-bottom: 0; }
+.stApp .st-key-nh_result_refer .nh-result-word, .stApp .st-key-nh_result_normal .nh-result-word, .stApp .st-key-nh_result_unclear .nh-result-word { margin-bottom: 0; }
 .stApp [data-testid="stPageLink"] a:not(.st-key-nh_nav *) { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- Story (P10g): why points, findings, swatch row */
